@@ -1,816 +1,434 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.6">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>느슨하게, 4 your BPM | studio 4bpm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandCream: '#F5EFE8',
+                        brandInk: '#222428',
+                        brandRoast: '#5C3A2A',
+                        brandOrange: '#E36C3A',
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                        serif: ['Noto Serif KR', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #222428; color: #F5EFE8; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; overflow-x: hidden; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #222428; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #5C3A2A; border-radius: 2px; }
+        .glass-panel { background: rgba(34, 36, 40, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(245, 239, 232, 0.15); }
+        .pulse-slow { animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .7; transform: scale(1.03); } }
+    </style>
 </head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="ko"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;느슨하게, 4 your BPM | studio 4bpm&lt;/title&gt;</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS &amp; FontAwesome --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Google Fonts: Cinzel &amp; Noto Serif KR --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap" rel="stylesheet"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Pretendard Webfont CDN (Official Dynamic Subset) --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" /&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>brandCream: '#F5EFE8',</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>brandInk: '#222428',</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>brandRoast: '#5C3A2A',</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>brandOrange: '#E36C3A',</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>serif: ['Noto Serif KR', 'serif'],</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>display: ['Cinzel', 'serif'],</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>html {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>scroll-behavior: smooth;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: #222428;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: #F5EFE8;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.custom-scrollbar::-webkit-scrollbar {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.custom-scrollbar::-webkit-scrollbar-track {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: #222428;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.custom-scrollbar::-webkit-scrollbar-thumb {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: #5C3A2A;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.glass-panel {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(34, 36, 40, 0.75);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(12px);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(245, 239, 232, 0.15);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.pulse-slow {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>@keyframes pulse {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { opacity: 1; transform: scale(1); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>50% { opacity: .7; transform: scale(1.03); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body class="font-sans selection:bg-brandOrange selection:text-brandCream custom-scrollbar"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Custom Elegant Toast Notification --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="custom-toast" class="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 glass-panel px-6 py-3 rounded-full text-xs text-brandCream border border-brandOrange/30 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;i class="fa-solid fa-bell text-brandOrange"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span id="toast-message"&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Ambient Sound System --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="fixed top-4 right-4 z-50 flex items-center gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="ambientToggleBtn" onclick="toggleAmbientSound()" class="glass-panel text-xs px-3 py-2 rounded-full flex items-center gap-2 hover:bg-brandCream hover:text-brandInk transition duration-300"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="relative flex h-2 w-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;span id="ambientStatusPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandOrange opacity-75 hidden"&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;span id="ambientStatusDot" class="relative inline-flex rounded-full h-2 w-2 bg-gray-500"&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="ambientText"&gt;ASMR 켜기&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Navigation Bar --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="fixed bottom-0 left-0 right-0 md:top-0 md:bottom-auto z-40 bg-brandInk/90 border-t md:border-t-0 md:border-b border-brandCream/10 backdrop-blur-md px-6 py-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-4xl mx-auto flex justify-between items-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#" onclick="showSection('landing')" class="font-display font-semibold text-lg tracking-wider text-brandCream"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>studio &lt;span class="text-brandOrange font-bold"&gt;4bpm&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-4 md:gap-6 text-xs md:text-sm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showSection('finder')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-wand-magic-sparkles text-xs md:hidden"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;취향 탐색&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showSection('bpm-meter')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-heartbeat text-xs md:hidden"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;BPM 매칭&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showSection('photo-booth')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-camera text-xs md:hidden"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;4yourBPM&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showSection('menu-explorer')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-wine-glass text-xs md:hidden"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;전체 메뉴&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="showSection('resonant-box')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-envelope-open-text text-xs md:hidden"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;여운함&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- MAIN CONTAINER --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="min-h-screen pt-12 pb-24 md:pt-28 md:pb-12 max-w-4xl mx-auto px-4 flex flex-col justify-center"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ================= SCREEN 1: LANDING ================= --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="sec-landing" class="screen-section py-8 animate-fade-in"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-center space-y-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="font-serif tracking-[0.3em] text-xs uppercase text-brandOrange font-semibold"&gt;느슨하게, 4 your BPM&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight text-brandCream"&gt;studio 4bpm&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="relative max-w-md mx-auto aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-brandCream/10 flex items-center justify-center p-6 bg-gradient-to-tr from-brandRoast/40 to-brandOrange/10"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute inset-0 opacity-10 bg-[radial-gradient(#F5EFE8_1px,transparent_1px)] [background-size:16px_16px]"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute w-48 h-48 rounded-full border border-dashed border-brandCream/20 pulse-slow flex items-center justify-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-36 h-36 rounded-full border border-brandOrange/30 flex items-center justify-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-display text-4xl text-brandCream/90 tracking-widest"&gt;BPM&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                    </span></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="z-10 text-center space-y-4 px-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-serif text-lg md:text-xl italic leading-relaxed text-brandCream"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>"문이 닫힐 때 긴장이 풀어지는 감각을 아는 사람들에게"</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-brandCream/60 tracking-wider"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>설명이 필요 없는 우리들의 시간, 온전히 나만의 박자에 머무는 밤.</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-lg mx-auto space-y-4 font-serif text-sm md:text-base leading-relaxed text-brandCream/80 text-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>어떤 저녁은 산뜻하고 경쾌한 박자로 흘러가고(&lt;span class="text-brandOrange font-semibold"&gt;Beats&lt;/span&gt;),&lt;br&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>또 어떤 저녁은 깊은 숨을 고르는 온기로 가득 찹니다(&lt;span class="text-brandCream font-semibold"&gt;Breaths&lt;/span&gt;).</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-brandCream/50 font-sans tracking-wide"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>오늘 당신의 심장 소리, 혹은 곁에 두고 싶은 무드에 어울리는 잔을 찾아드릴게요.</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-sm mx-auto pt-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showSection('finder')" class="w-full bg-brandOrange hover:bg-brandOrange/80 text-brandCream font-serif px-6 py-3 rounded-full shadow-lg transition duration-300 transform hover:-translate-y-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>나만의 칵테일 취향 찾기 &lt;i class="fa-solid fa-circle-right ml-2 text-xs"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showSection('bpm-meter')" class="w-full bg-transparent hover:bg-brandCream hover:text-brandInk border border-brandCream/30 text-brandCream px-6 py-3 rounded-full transition duration-300 transform hover:-translate-y-1 text-sm font-sans"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>실시간 심박수(BPM) 매칭 &lt;i class="fa-solid fa-heart-pulse ml-2 text-xs"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showSection('photo-booth')" class="text-xs tracking-wider text-brandOrange hover:underline pb-1 transition duration-300"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>지금 이 순간을 프레임 사진으로 남기기 (4yourBPM)</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ================= SCREEN 2: TASTE FINDER (QUIZ) ================= --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="sec-finder" class="screen-section py-8 hidden animate-fade-in"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-xl mx-auto glass-panel p-8 rounded-3xl border border-brandCream/10 space-y-8 shadow-2xl relative"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="showSection('landing')" class="text-xs text-brandCream/40 hover:text-brandCream transition duration-300"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-arrow-left mr-1"&gt;&lt;/i&gt; 처음으로</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="quiz-progress-text" class="text-xs tracking-widest text-brandOrange font-semibold font-display"&gt;Q. 1 / 3&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="quiz-flow" class="min-h-[250px] flex flex-col justify-between"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center pt-4 border-t border-brandCream/10"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="quiz-prev-btn" onclick="prevQuizStep()" class="text-xs text-brandCream/60 hover:text-brandCream transition duration-300 hidden"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>이전 단계로</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-24 h-1 bg-brandCream/10 rounded-full overflow-hidden mx-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="quiz-progress-bar" class="h-full bg-brandOrange transition-all duration-300" style="width: 33%"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ================= SCREEN 3: BPM TAP METER ================= --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="sec-bpm-meter" class="screen-section py-8 hidden animate-fade-in"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-xl mx-auto glass-panel p-8 rounded-3xl border border-brandCream/10 space-y-8 shadow-2xl text-center relative overflow-hidden"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-xs tracking-[0.2em] text-brandOrange font-semibold font-serif"&gt;BPM CALIBRATOR&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-serif font-semibold"&gt;내 가슴속 템포 두드리기&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-brandCream/60 max-w-sm mx-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>지금 가슴의 박동감, 혹은 오늘 밤 겪고 싶은 호흡의 템포에 맞춰 아래 패드를 주기적으로 탭해보세요.</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="relative flex justify-center items-center py-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="tap-target" onclick="registerTap()" class="w-40 h-40 rounded-full bg-brandRoast/40 border-2 border-brandCream/30 hover:border-brandOrange active:scale-95 transition-all duration-150 flex flex-col justify-center items-center shadow-lg group relative"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="tap-glow" class="absolute inset-0 rounded-full bg-brandOrange/10 animate-ping opacity-0"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-heartbeat text-3xl text-brandOrange group-hover:scale-110 transition duration-300"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xs text-brandCream/50 mt-2 font-sans tracking-widest font-semibold uppercase group-hover:text-brandCream"&gt;TAP HERE&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs text-brandCream/40 font-sans"&gt;CALCULATED BPM&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="bpm-display-value" class="text-5xl font-display font-semibold tracking-wider text-brandCream"&gt;--&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="bpm-status-text" class="text-xs text-brandOrange/80 tracking-widest font-serif"&gt;아직 측정된 박자가 없습니다. (최소 3번 이상 탭)&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="pt-4 flex justify-center gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="resetBpm()" class="text-xs text-brandCream/40 hover:text-brandCream transition duration-300"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-arrow-rotate-left mr-1"&gt;&lt;/i&gt; 초기화</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="bpm-result-btn" onclick="matchBpmResult()" class="bg-brandOrange text-brandCream font-serif px-6 py-2 rounded-full text-xs hover:bg-brandOrange/80 disabled:opacity-40 disabled:cursor-not-allowed transition duration-300" disabled&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>이전 박자에 어울리는 잔 처방받기 &lt;i class="fa-solid fa-circle-check ml-1"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ================= SCREEN 4: PHOTO BOOTH (4yourBPM) ================= --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="sec-photo-booth" class="screen-section py-8 hidden animate-fade-in"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-xl mx-auto glass-panel p-6 md:p-8 rounded-3xl border border-brandCream/10 space-y-6 shadow-2xl text-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-xs tracking-[0.3em] text-brandOrange font-semibold font-serif"&gt;MOMENT MEMORY&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-serif font-bold"&gt;4yourBPM&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-brandCream/60 max-w-sm mx-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>오늘 밤 당신의 사색과 무드를 시그니처 프레임에 담아 소중한 한 장의 순간으로 기록해 보세요.</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Booth Layout Frame Outer Container --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="relative w-[320px] h-[400px] mx-auto bg-brandInk border border-brandCream/20 rounded-xl overflow-hidden shadow-inner flex items-center justify-center"&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                    </span></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- WebCam Video Element --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;video id="booth-webcam" autoplay playsinline class="absolute inset-0 w-full h-full object-cover scale-x-[-1]"&gt;&lt;/video&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                    </span></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Live HTML Overlay Frame (Simplified - Brand Label Only) --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="live-frame-overlay" class="absolute inset-0 border-[14px] border-brandCream/95 flex flex-col justify-end p-3 pointer-events-none z-10 font-sans"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Bottom Area Layout (Brand Label Only) --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-left text-brandInk pl-1 pb-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-display font-bold text-[10px] tracking-widest"&gt;studio 4bpm&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Off-camera alternative placeholder fallback --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="cam-fallback-msg" class="z-0 p-4 text-xs text-brandCream/40 space-y-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-video-slash text-2xl block text-brandOrange/60 mb-1"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;카메라를 활성화하고 권한을 허용해 주세요.&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Control Button Matrix --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex gap-3 justify-center max-w-xs mx-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="start-cam-btn" onclick="initWebcam()" class="flex-1 bg-transparent border border-brandCream/30 hover:bg-brandCream/10 text-brandCream py-2 rounded-xl text-xs transition duration-300"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-video mr-1"&gt;&lt;/i&gt; 카메라 켜기</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="take-photo-btn" onclick="captureSnapshot()" class="flex-1 bg-brandOrange hover:bg-brandOrange/80 text-brandCream font-serif py-2 rounded-xl text-xs transition duration-300 shadow-md"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>4yourBPM 촬영 &lt;i class="fa-solid fa-camera ml-1 text-[10px]"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Hidden Processing Synthesizer Canvas --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;canvas id="snapshot-synthesizer" style="display:none;"&gt;&lt;/canvas&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Captured Result Box Grid Output --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="booth-result-display" class="pt-2 hidden space-y-3 border-t border-brandCream/10 animate-fade-in"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xs font-serif tracking-widest text-brandCream/50 uppercase"&gt;&lt;i class="fa-solid fa-image mr-1 text-brandOrange"&gt;&lt;/i&gt; 인화된 결과물 확인&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;img id="booth-final-img" class="w-[200px] rounded-lg shadow-2xl border border-brandCream/10" alt="Captured Piece"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;a id="booth-download-link" href="#" download="studio4bpm_moment.png" class="bg-brandRoast hover:bg-brandRoast/80 text-brandCream font-serif text-xs px-6 py-2 rounded-full transition duration-300 shadow"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>내 갤러리에 저장하기 &lt;i class="fa-solid fa-download ml-1 text-[10px]"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ================= SCREEN 5: PRESCRIBED MATCH RESULT ================= --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="sec-result" class="screen-section py-8 hidden animate-fade-in"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="result-card-container"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ================= SCREEN 6: DIGITAL MENU EXPLORER ================= --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="sec-menu-explorer" class="screen-section py-8 hidden animate-fade-in"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center space-y-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-xs tracking-[0.3em] text-brandOrange font-semibold font-serif"&gt;DIGITAL MENU BOARD&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-serif font-bold"&gt;studio 4bpm의 서사적인 잔들&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-brandCream/60 max-w-md mx-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>자유롭게 카테고리를 골라 도수와 맛의 비율을 훑어보세요. 원하시는 잔을 선택하시면 가벼운 안내가 펼쳐집니다.</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-wrap gap-2 justify-center py-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="filterMenu('all')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 bg-brandOrange text-brandCream font-medium"&gt;전체&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="filterMenu('signature')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 border border-brandCream/20 text-brandCream/70 hover:bg-brandCream/10"&gt;시그니처&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="filterMenu('classic')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 border border-brandCream/20 text-brandCream/70 hover:bg-brandCream/10"&gt;클래식&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="filterMenu('non-alcoholic')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 border border-brandCream/20 text-brandCream/70 hover:bg-brandCream/10"&gt;논알콜&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="filterMenu('side-dish')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 border border-brandCream/20 text-brandCream/70 hover:bg-brandCream/10"&gt;곁들임 안주&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="relative max-w-sm mx-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="absolute inset-y-0 left-3 flex items-center text-brandCream/30 text-xs"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-magnifying-glass"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="menu-search-input" oninput="searchMenu()" placeholder="궁금한 칵테일/키워드를 입력해 보세요..." class="w-full bg-brandCream/5 border border-brandCream/10 focus:border-brandOrange rounded-full pl-9 pr-4 py-2 text-xs text-brandCream placeholder:text-brandCream/30 focus:outline-none transition duration-300"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ================= SCREEN 7: RESONANT NAPKIN BOX ================= --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="sec-resonant-box" class="screen-section py-8 hidden animate-fade-in"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="max-w-xl mx-auto glass-panel p-8 rounded-3xl border border-brandCream/10 space-y-8 shadow-2xl relative"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center space-y-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-xs tracking-[0.3em] text-brandOrange font-semibold font-serif"&gt;A-4 PROMOTION&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-serif font-bold"&gt;여운함 (餘韻函)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-brandCream/60 max-w-sm mx-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>누가 썼는지 알지 못하는, 매달 말 수집되어 12월 연말 송년의 밤에 소리 없이 낭독될 익명의 문장들입니다. 오늘의 가벼운 생각을 냅킨에 담아 던져주세요.</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;form id="napkin-form" onsubmit="submitNapkin(event)" class="space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative bg-brandCream text-brandInk p-6 rounded-2xl shadow-inner border border-brandRoast/10 aspect-[4/3] flex flex-col justify-between"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute inset-0 opacity-10 bg-[radial-gradient(#222428_1.5px,transparent_1.5px)] [background-size:12px_12px] rounded-2xl pointer-events-none"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="relative z-10 w-full"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-serif text-[10px] tracking-widest text-brandRoast/60 block mb-2"&gt;&lt;i class="fa-solid fa-pen-nib mr-1"&gt;&lt;/i&gt; 익명의 한 줄 기록&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea id="napkin-text" rows="4" maxlength="150" placeholder="과시하거나 증명할 필요 없는 편안한 공간에서, 당신은 어떤 박자로 숨쉬고 있나요? 느슨하게 적어주세요." class="w-full bg-transparent border-none focus:ring-0 focus:outline-none resize-none font-serif text-sm md:text-base text-brandInk placeholder:text-brandInk/40 leading-relaxed" required&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="relative z-10 flex justify-between items-center text-[10px] font-sans text-brandRoast/60 border-t border-brandRoast/10 pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span&gt;studio 4bpm napkin memory&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="napkin-char-count"&gt;0 / 150&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button type="submit" class="w-full bg-brandRoast hover:bg-brandRoast/80 text-brandCream font-serif py-3 rounded-xl transition duration-300 text-sm shadow-md"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>익명 여운함에 흘려넣기 &lt;i class="fa-solid fa-paper-plane ml-1 text-xs"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/form&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-4 pt-6 border-t border-brandCream/10"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xs font-serif tracking-widest text-brandCream/60 uppercase"&gt;최근 모인 여운들의 조각&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="napkin-box-count" class="text-xs text-brandOrange font-semibold"&gt;0 pieces&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="napkin-scroller" class="grid grid-cols-1 gap-3 max-h-[200px] overflow-y-auto pr-2 custom-scrollbar"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function showToast(message) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const toast = document.getElementById('custom-toast');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const toastMsg = document.getElementById('toast-message');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>toastMsg.innerText = message;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>toast.classList.add('opacity-100');</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>toast.classList.remove('opacity-100');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>toast.classList.add('opacity-0', 'pointer-events-none');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}, 3000);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- INTERACTIVE SCRIPTS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const MENU_DB = [</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'earl-grey', name: '얼그레이 진토닉', english: 'Earl Grey Gin Tonic', abv: 7.2, price: '10,-', category: 'signature', space: 'cheongpa', tags: ['Cozy', 'Citrus', 'Light'], flavor: { sweet: 5, acid: 4, heavy: 3 }, desc: '스튜디오 포비피엠의 일품 시그니처. 향긋한 얼그레이 홍차 티백이 천천히 우러나는 정갈하고 우아한 진토닉입니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'neogimo', name: '너기모 (너를 기억하게 하는 모든 것들)', english: 'Neogimo', abv: 10, price: '14,-', category: 'signature', space: 'cheongpa', tags: ['Sweet', 'Floral', 'Rich'], flavor: { sweet: 8, acid: 3, heavy: 6 }, desc: '이름마저 감성적인 4bpm만의 특색 칵테일. 당신을 기억하는 조용한 생각들이 잔 속에 가만히 내려앉습니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'strong-cinnamon', name: '스트롱 시나몬', english: 'Strong Cinnamon', abv: 25.8, price: '14,-', category: 'signature', space: 'cheongpa', tags: ['Warm', 'Spicy', 'Strong'], flavor: { sweet: 6, acid: 1, heavy: 9 }, desc: '33도 시나몬 위스키 베이스. 달콤한 시나몬 시럽과 알싸하고 묵직한 스모키함이 거친 하루 끝의 위로가 되어 줍니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'woman-in-black', name: '우먼 인 블랙', english: 'Woman in Black', abv: 22.3, price: '11,-', category: 'signature', space: 'hapjeong', tags: ['Floral', 'Sparkling', 'Elegant'], flavor: { sweet: 7, acid: 4, heavy: 7 }, desc: '붉은 장미빛 비주얼에 고급스러운 꽃의 아로마를 가득 올린 칵테일. 스파클링 와인의 산뜻함이 킥을 더합니다. (한정 수량)' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'jin-ttonic', name: '진또닉', english: 'Premium Gin &amp; Tonic', abv: 8.3, price: '15,-', category: 'signature', space: 'hapjeong', tags: ['Citrus', 'Bubbly', 'Refreshing'], flavor: { sweet: 4, acid: 7, heavy: 2 }, desc: '생제르망 프리미엄 엘더플라워 리큐르를 가미하여, 한층 더 섬세하고 고급스러운 싱그러움을 담은 진토닉.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'maewol', name: '매월', english: 'Mae-wol', abv: 4.3, price: '11,-', category: 'signature', space: 'cheongpa', tags: ['Floral', 'Sweet', 'Grape'], flavor: { sweet: 9, acid: 2, heavy: 4 }, desc: '꼬냑과 셰리와인의 묵직하고 향긋한 터치 속에서 가만히 퍼지는 기분 좋은 달콤함.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'green-apple', name: '풋사과', english: 'Green Apple', abv: 10, price: '11,-', category: 'signature', space: 'hapjeong', tags: ['Fruity', 'Citrus', 'Sweet'], flavor: { sweet: 7, acid: 6, heavy: 3 }, desc: '싱그러운 풋사과의 단맛과 부드러운 리치 리큐르의 조화. 가벼우면서도 위안이 되는 청아한 맛.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'poison-apple', name: '독사과', english: 'Poison Apple', abv: 13.5, price: '12,-', category: 'signature', space: 'hapjeong', tags: ['Sharp', 'Tequila', 'Tart'], flavor: { sweet: 5, acid: 6, heavy: 5 }, desc: '풋사과 베이스에 실버 데킬라의 야성미를 가미했습니다. 귀여운 반전이 숨어 있는 쌉쌀함.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'black-tea-sparkling', name: '블랙티 스파클링', english: 'Black Tea Sparkling', abv: 7.3, price: '12,-', category: 'signature', space: 'hapjeong', tags: ['Herbal', 'Fizzy', 'Light'], flavor: { sweet: 5, acid: 5, heavy: 3 }, desc: '홍차 리큐르, 보드카, 토닉워터의 산뜻하고 청량한 3중주. 달달하면서 가볍게 즐기기 좋습니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'red-medicine', name: '빨간약', english: 'Red Medicine', abv: 4.6, price: '10,-', category: 'signature', space: 'hapjeong', tags: ['Fruity', 'Very Sweet', 'Cozy'], flavor: { sweet: 10, acid: 2, heavy: 1 }, desc: '달콤한 주스 같은 가벼운 칵테일. 글라스 림에 묻은 보드라운 설탕 입자가 마음의 상처를 부드럽게 감싸 줍니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'parisienne', name: '파리지엔느', english: 'Parisienne', abv: 30, price: '14,-', category: 'signature', space: 'cheongpa', tags: ['Heavy', 'Sweet', 'Martini'], flavor: { sweet: 6, acid: 3, heavy: 8 }, desc: '블랙커런트(카시스)의 오묘한 단맛에 베르무트의 허브 아로마가 진하게 교차하는 차갑고 묵직한 마티니.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'spicy-flower', name: '스파이시 플라워', english: 'Spicy Flower', abv: 36.2, price: '12,-', category: 'signature', space: 'cheongpa', tags: ['Spicy', 'Strong', 'Floral'], flavor: { sweet: 4, acid: 4, heavy: 9 }, desc: '70도 론디아즈 럼의 강력함 위에 엘더플라워의 우아함을 흘려넣었습니다. 한 모금에 목덜미가 서늘해집니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'sisterhood', name: '시스터 후드', english: 'Sisterhood', abv: 27, price: '13,-', category: 'signature', space: 'cheongpa', tags: ['Dry', 'Sour', 'Citrus'], flavor: { sweet: 3, acid: 8, heavy: 7 }, desc: '레몬의 쨍한 신맛과 몰트 위스키의 부드럽고 쌉쌀한 드라이함이 균형을 잡습니다. 가볍지 않은 정서의 한 잔.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'day-end', name: '하루 끝', english: 'End of Day', abv: 31.7, price: '12,-', category: 'signature', space: 'cheongpa', tags: ['Strong', 'Creamy', 'Bitter'], flavor: { sweet: 4, acid: 1, heavy: 9 }, desc: '보드카로 시원하게 휘저은 마티니 스타일. 힘겨운 하루의 마침표로 다크 초콜릿 한 조각과 훌륭한 짝을 이룹니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'tomatoma', name: '토마토마', english: 'Tomatoma', abv: 5.2, price: '10,-', category: 'signature', space: 'hapjeong', tags: ['Savory', 'Sweet', 'Bubbly'], flavor: { sweet: 6, acid: 4, heavy: 3 }, desc: '아이스크림 토마토마에서 영감을 받은 단짠 매력의 칵테일. 토마토의 수줍은 단맛이 기분 좋게 맴돕니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'womanizer', name: '우머나이저', english: 'Womanizer', abv: 12.6, price: '11,-', category: 'signature', space: 'cheongpa', tags: ['Nutty', 'Creamy', 'Sweet'], flavor: { sweet: 7, acid: 1, heavy: 6 }, desc: '커피, 아몬드, 코코아 리큐르 위에 풍부한 밀크를 블렌딩했습니다. 부드러운 향취 끝에 오크의 뉘앙스가 여운을 남깁니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'milktiffin', name: '밀크티핀', english: 'Milktiffin', abv: 8.6, price: '10,-', category: 'signature', space: 'cheongpa', tags: ['Creamy', 'Sweet', 'Cozy'], flavor: { sweet: 8, acid: 1, heavy: 5 }, desc: '밀크티보다 진짜 밀크티 같은 부드러움. 벨벳 같은 실크 우유 거품을 가득 올려 혀끝을 안락하게 덮어줍니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'little-match', name: '리틀 매치', english: 'Little Match', abv: 11.6, price: '16,-', category: 'signature', space: 'cheongpa', tags: ['Smoky', 'Spicy', 'Warm'], flavor: { sweet: 5, acid: 3, heavy: 7 }, desc: '성냥이 타들어 갈 때의 스모키하고 알싸한 아로마와 개운한 진저에일이 입안 가득 감각적인 대비를 안겨줍니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'negroni', name: '클래식 네그로니', english: 'Classic Negroni', abv: 26.7, price: '15,-', category: 'classic', space: 'cheongpa', tags: ['Bitter', 'Sweet', 'Dry'], flavor: { sweet: 4, acid: 5, heavy: 8 }, desc: '드라이 진, 캄파리, 스위트 베르무트의 이탈리안 삼중주. 묵직한 허브와 오렌지필의 쌉싸름함이 깊게 울려 퍼집니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'non-raspberry', name: '(논알콜) 라즈베리 로즈토닉', english: 'Non-Alcoholic Raspberry Rose Tonic', abv: 0, price: '10,-', category: 'non-alcoholic', space: 'hapjeong', tags: ['Sweet', 'Floral', 'Fresh'], flavor: { sweet: 8, acid: 5, heavy: 2 }, desc: '프랑스 샹달프 라즈베리 잼과 장미 플로럴 시럽의 우아한 마리아주. 무알콜로 가만히 누리는 로맨틱한 향조.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'non-tomatoma', name: '(논알콜) 토마토마', english: 'Non-Alcoholic Tomatoma', abv: 0, price: '10,-', category: 'non-alcoholic', space: 'hapjeong', tags: ['Savory', 'Sweet', 'Refreshing'], flavor: { sweet: 6, acid: 4, heavy: 2 }, desc: '알코올을 완전히 걷어내고, 토마토마 슬러시의 순수하고 편안한 달콤함과 감칠맛만 오롯이 담았습니다.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'mushroom-tapas', name: '양송이 타파스', english: 'Mushroom Tapas', abv: 0, price: '23,-', category: 'side-dish', space: 'cheongpa', tags: ['Hot', 'Savory', 'Signature Food'], flavor: { sweet: 2, acid: 2, heavy: 8 }, desc: '스페인 헤밍웨이 단골집의 레시피를 포비피엠식으로 구현. 오븐에 노릇하게 구워 즙을 가득 채운 버섯과 스페인 초리조의 만남.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'ollitoma', name: '올리토마 마리네이드', english: 'Ollitoma Marinade', abv: 0, price: '20,-', category: 'side-dish', space: 'hapjeong', tags: ['Fresh', 'Acidic', 'Cheese'], flavor: { sweet: 4, acid: 7, heavy: 4 }, desc: '수제 올리브 타프나드 소스와 달콤새콤하게 저민 토마토 마리네이드, 부드러운 리코타 치즈를 크래커에 얹어 한입에.' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>{ id: 'vege-oil-grill', name: '야채 오일 구이', english: 'Grilled Vegetable Salad', abv: 0, price: '16,-', category: 'side-dish', space: 'cheongpa', tags: ['Warm', 'Vegan-friendly', 'Savory'], flavor: { sweet: 3, acid: 3, heavy: 5 }, desc: '포비피엠의 시그니처 웜 디시. 느타리버섯, 브로콜리, 신선한 양배추를 팬에 바삭하고 은은한 오일 풍미로 구웠습니다.' }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>let currentScreen = 'landing';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let quizAnswers = { tempo: '', note: '', proof: '' };</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let quizStep = 1;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let tapTimes = [];</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let calculatedBpm = 0;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let localStream = null;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function showSection(sectionId) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.screen-section').forEach(sec =&gt; sec.classList.add('hidden'));</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const targetSec = document.getElementById(`sec-${sectionId}`);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (targetSec) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>targetSec.classList.remove('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>currentScreen = sectionId;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>window.scrollTo({ top: 0, behavior: 'smooth' });</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// 카메라 세션 외부 이동 시 리소스 해제 관리</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (sectionId !== 'photo-booth') {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>stopWebcam();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (sectionId === 'finder') { resetQuiz(); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>else if (sectionId === 'menu-explorer') { renderMenuCards(MENU_DB); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>else if (sectionId === 'resonant-box') { loadNapkins(); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// ================= TASTE FINDER LOGIC =================</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const QUIZ_QUESTIONS = {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>1: { title: "오늘 저녁, 당신이 머무르고 싶은 마음의 온도는?", type: "tempo", options: [{ value: "breaths", text: "정적이면서 따뜻하게 숨을 고르고 싶어요 (Cheongpa style)", icon: "fa-regular fa-face-frown-open" }, { value: "beats", text: "산뜻하고 흐르듯이 가벼운 리듬을 타고 싶어요 (Hapjeong style)", icon: "fa-solid fa-wand-magic-sparkles" }] },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>2: { title: "입안 가득 흘려보내고 싶은 감각의 향조는?", type: "note", options: [{ value: "sweet", text: "고민 없이 안아주는 달콤함과 부드러움", icon: "fa-solid fa-cookie" }, { value: "citrus", text: "코끝을 씻어주는 새콤함과 청량한 탄산감", icon: "fa-solid fa-lemon" }, { value: "heavy", text: "생각을 더 깊게 밀어 넣어줄 쌉쌀함과 훈연 향", icon: "fa-solid fa-smog" }] },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>3: { title: "잔 안에 담고 싶은 알코올의 선명도는?", type: "proof", options: [{ value: "non-alcohol", text: "취하고 싶지 않은, 가벼운 대화와 위안 (0도)", icon: "fa-solid fa-mug-hot" }, { value: "low-medium", text: "기분 좋게 흐트러지는 안락한 온기 (5도~15도)", icon: "fa-solid fa-wine-glass" }, { value: "high", text: "단단하고 묵직하게 하루를 매듭지을 온전함 (18도 이상)", icon: "fa-solid fa-whiskey-glass" }] }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function resetQuiz() { quizStep = 1; quizAnswers = { tempo: '', note: '', proof: '' }; renderQuizStep(); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function renderQuizStep() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const qData = QUIZ_QUESTIONS[quizStep];</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const flowDiv = document.getElementById('quiz-flow');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('quiz-progress-text').innerText = `Q. ${quizStep} / 3`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('quiz-progress-bar').style.width = `${quizStep * 33.3}%`;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>let html = `&lt;div class="space-y-6"&gt;&lt;h3 class="text-lg md:text-xl font-serif font-semibold text-brandCream leading-relaxed text-center"&gt;${qData.title}&lt;/h3&gt;&lt;div class="space-y-3"&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>qData.options.forEach(opt =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const isSelected = quizAnswers[qData.type] === opt.value;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>html += `&lt;button onclick="selectQuizOption('${qData.type}', '${opt.value}')" class="w-full text-left p-4 rounded-xl transition duration-300 flex items-center gap-4 ${isSelected ? 'bg-brandOrange text-brandCream border border-transparent' : 'bg-brandCream/5 hover:bg-brandCream/10 border border-brandCream/10 text-brandCream/90'}"&gt;&lt;div class="w-8 h-8 rounded-full flex items-center justify-center bg-brandInk/20"&gt;&lt;i class="${opt.icon} text-xs"&gt;&lt;/i&gt;&lt;/div&gt;&lt;span class="text-xs md:text-sm font-medium flex-1"&gt;${opt.text}&lt;/span&gt;&lt;/button&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p1"><span class="Apple-converted-space">            </span>html += `&lt;/div&gt;&lt;/div&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>flowDiv.innerHTML = html;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const prevBtn = document.getElementById('quiz-prev-btn');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (quizStep &gt; 1) { prevBtn.classList.remove('hidden'); } else { prevBtn.classList.add('hidden'); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function selectQuizOption(type, value) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>quizAnswers[type] = value;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; { if (quizStep &lt; 3) { quizStep++; renderQuizStep(); } else { evaluateQuizResult(); } }, 250);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function prevQuizStep() { if (quizStep &gt; 1) { quizStep--; renderQuizStep(); } }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function evaluateQuizResult() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>let matched = null;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (quizAnswers.proof === 'non-alcohol') {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (quizAnswers.note === 'sweet') { matched = MENU_DB.find(m =&gt; m.id === 'non-raspberry'); }<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>else { matched = MENU_DB.find(m =&gt; m.id === 'non-tomatoma'); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>let pool = MENU_DB.filter(m =&gt; m.abv &gt; 0 &amp;&amp; m.category !== 'side-dish');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>pool = pool.filter(m =&gt; m.space === (quizAnswers.tempo === 'beats' ? 'hapjeong' : 'cheongpa'));</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (quizAnswers.proof === 'low-medium') { pool = pool.filter(m =&gt; m.abv &lt;= 15); }<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>else if (quizAnswers.proof === 'high') { pool = pool.filter(m =&gt; m.abv &gt; 15); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (pool.length &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>pool.sort((a, b) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>if (quizAnswers.note === 'sweet') return b.flavor.sweet - a.flavor.sweet;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>if (quizAnswers.note === 'citrus') return b.flavor.acid - a.flavor.acid;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>return b.flavor.heavy - a.flavor.heavy;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>matched = pool[0];</p>
-<p class="p1"><span class="Apple-converted-space">                </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (!matched) matched = MENU_DB.find(m =&gt; m.id === 'earl-grey');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>showResultPage(matched, "취향 분석 처방");</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// ================= BPM METER LOGIC =================</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function registerTap() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const now = Date.now();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>tapTimes.push(now);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const glow = document.getElementById('tap-glow');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>glow.classList.remove('opacity-0'); glow.classList.add('opacity-100');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; { glow.classList.remove('opacity-100'); glow.classList.add('opacity-0'); }, 100);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (tapTimes.length &gt; 10) tapTimes.shift();</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (tapTimes.length &gt;= 3) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>let intervals = [];</p>
-<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 1; i &lt; tapTimes.length; i++) { intervals.push(tapTimes[i] - tapTimes[i - 1]); }</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const avgInterval = intervals.reduce((sum, val) =&gt; sum + val, 0) / intervals.length;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>calculatedBpm = Math.round(60000 / avgInterval);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('bpm-display-value').innerText = calculatedBpm;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>let statusText = "";</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (calculatedBpm &lt; 70) { statusText = "고요하고 깊은 정적 (Cheongpa style) — 매우 차분함"; }<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>else if (calculatedBpm &lt;= 90) { statusText = "안락하고 평화로운 박자 (Cozy Balance) — 평온함"; }<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>else { statusText = "쾌적하고 활기찬 리듬 (Hapjeong style) — 경쾌함"; }</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('bpm-status-text').innerText = statusText;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('bpm-result-btn').disabled = false;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('bpm-status-text').innerText = `더 두드려 주세요 (${3 - tapTimes.length}번 더)`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function resetBpm() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>tapTimes = []; calculatedBpm = 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('bpm-display-value').innerText = "--";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('bpm-status-text').innerText = "아직 측정된 박자가 없습니다. (최소 3번 이상 탭)";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('bpm-result-btn').disabled = true;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function matchBpmResult() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>let matched = null;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (calculatedBpm &lt; 70) { matched = MENU_DB.find(m =&gt; m.id === 'day-end'); }<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>else if (calculatedBpm &lt;= 90) { matched = MENU_DB.find(m =&gt; m.id === 'earl-grey'); }<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>else { matched = MENU_DB.find(m =&gt; m.id === 'jin-ttonic'); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>showResultPage(matched, `측정된 심박수 (${calculatedBpm} BPM) 처방`);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// ================= WEBCAM PHOTO BOOTH LOGIC =================</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function initWebcam() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const video = document.getElementById('booth-webcam');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const fallbackMsg = document.getElementById('cam-fallback-msg');</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (localStream) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>stopWebcam();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>navigator.mediaDevices.getUserMedia({<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>video: { width: { ideal: 640 }, height: { ideal: 800 }, facingMode: "user" }<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>})</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.then(stream =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>localStream = stream;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>video.srcObject = stream;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>fallbackMsg.classList.add('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>showToast("웹캠이 성공적으로 연결되었습니다.");</p>
-<p class="p1"><span class="Apple-converted-space">            </span>})</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.catch(err =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>console.error("카메라 연결 실패:", err);</p>
-<p class="p1"><span class="Apple-converted-space">                </span>showToast("카메라를 켤 수 없습니다. 권한 설정을 확인하세요.");</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function stopWebcam() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (localStream) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>localStream.getTracks().forEach(track =&gt; track.stop());</p>
-<p class="p1"><span class="Apple-converted-space">                </span>localStream = null;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const video = document.getElementById('booth-webcam');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (video) video.srcObject = null;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const fallback = document.getElementById('cam-fallback-msg');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (fallback) fallback.classList.remove('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function captureSnapshot() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const video = document.getElementById('booth-webcam');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (!localStream || video.readyState !== video.HAVE_ENOUGH_DATA) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>showToast("먼저 카메라를 켜고 화면이 나올 때까지 기다려주세요.");</p>
-<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const canvas = document.getElementById('snapshot-synthesizer');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const ctx = canvas.getContext('2d');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// 출력용 비율 매칭 해상도 설정 (640px * 800px)</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const outW = 640;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const outH = 800;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>canvas.width = outW;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>canvas.height = outH;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// [1단계] 실시간 웹캠 화면 미러링 반전 복사</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.translate(outW, 0);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.scale(-1, 1);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.drawImage(video, 0, 0, outW, outH);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.setTransform(1, 0, 0, 1, 0, 0); // 매트릭스 리셋</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// [2단계] 디자인 프레임 그래픽 직접 드로잉 합성</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const bSize = 24; // 테두리 두께 (화소 스케일업 반영)</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = "rgba(245, 239, 232, 0.98)"; // brandCream</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// 상/하/좌/우 프레임 경계면 칠하기</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillRect(0, 0, outW, bSize); // Top</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillRect(0, outH - 90, outW, 90); // Bottom 영역 (라벨 수용부)</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillRect(0, 0, bSize, outH); // Left</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillRect(outW - bSize, 0, bSize, outH); // Right</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// [3단계] 프레임 브랜드 텍스트 렌더링 (장식 요소 일체 제외)</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = "#222428"; // brandInk 색상 추출</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.textBaseline = "middle";</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// 타이포그래피 정렬 매핑</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.font = "bold 24px 'Cinzel', serif";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.letterSpacing = "4px";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillText("studio 4bpm", 40, outH - 45);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// [4단계] 데이터 URL로 내보내어 UI 갱신 구현</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const dataUrl = canvas.toDataURL('image/png');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const resultImg = document.getElementById('booth-final-img');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const downloadLink = document.getElementById('booth-download-link');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const resultDisplay = document.getElementById('booth-result-display');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>resultImg.src = dataUrl;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>downloadLink.href = dataUrl;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>resultDisplay.classList.remove('hidden');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>showToast("4yourBPM이 성공적으로 기록되었습니다. 아래에서 다운로드하세요!");</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// ================= PRESENT RESULT PAGE =================</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function showResultPage(drink, sourceTitle) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('result-card-container');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const isBeats = drink.space === 'hapjeong';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const pairingFood = drink.category === 'non-alcoholic'<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>? MENU_DB.find(m =&gt; m.id === 'ollitoma')<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>: (isBeats ? MENU_DB.find(m =&gt; m.id === 'ollitoma') : MENU_DB.find(m =&gt; m.id === 'vege-oil-grill'));</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const html = `&lt;div class="max-w-xl mx-auto glass-panel rounded-3xl overflow-hidden shadow-2xl border border-brandCream/10 relative"&gt;&lt;div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${isBeats ? 'from-brandOrange to-brandOrange/80' : 'from-brandRoast to-brandRoast/80'}"&gt;&lt;/div&gt;&lt;div class="p-8 space-y-8"&gt;&lt;div class="flex justify-between items-center text-xs"&gt;&lt;span class="tracking-widest font-serif text-brandCream/40"&gt;${sourceTitle}&lt;/span&gt;&lt;span class="px-3 py-1 rounded-full text-[10px] font-sans tracking-widest font-semibold uppercase ${isBeats ? 'bg-brandOrange/20 text-brandOrange' : 'bg-brandCream/10 text-brandCream/80'}"&gt;${drink.space === 'hapjeong' ? 'Hapjeong Beats 🍊' : 'Cheongpa Breaths 🕯️'}&lt;/span&gt;&lt;/div&gt;&lt;div class="text-center space-y-3"&gt;&lt;p class="text-xs text-brandCream/50 font-sans tracking-widest"&gt;${drink.english}&lt;/p&gt;&lt;h2 class="text-3xl font-serif font-bold text-brandCream"&gt;${drink.name}&lt;/h2&gt;&lt;div class="flex justify-center gap-2 pt-1"&gt;${drink.tags.map(tag =&gt; `&lt;span class="bg-brandCream/5 border border-brandCream/10 text-brandCream/70 text-[10px] font-sans px-2.5 py-0.5 rounded-full"&gt;${tag}&lt;/span&gt;`).join('')}&lt;span class="bg-brandCream/10 text-brandCream text-[10px] font-sans px-2.5 py-0.5 rounded-full font-bold"&gt;${drink.abv}% Vol.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="relative py-4 flex justify-center"&gt;&lt;div class="absolute inset-0 opacity-10 bg-[radial-gradient(#F5EFE8_1px,transparent_1px)] [background-size:12px_12px] rounded-2xl pointer-events-none"&gt;&lt;/div&gt;&lt;svg class="w-32 h-32 text-brandCream" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"&gt;${isBeats ? `&lt;path d="M 30,30 L 70,30 C 70,55 30,55 30,30 Z" fill="none" stroke-width="2"/&gt;&lt;line x1="50" y1="52" x2="50" y2="80" stroke-width="2" /&gt;&lt;path d="M 38,80 L 62,80" stroke-width="2" stroke-linecap="round"/&gt;&lt;circle cx="50" cy="42" r="3" fill="#E36C3A" stroke="none" /&gt;&lt;circle cx="55" cy="36" r="1.5" fill="#E36C3A" stroke="none" /&gt;` : `&lt;path d="M 35,25 L 65,25 L 60,75 L 40,75 Z" fill="none" stroke-width="2"/&gt;&lt;line x1="38" y1="45" x2="62" y2="45" stroke-dasharray="3 3" /&gt;&lt;rect x="46" y="50" width="8" height="15" rx="1" fill="none" stroke-width="1"/&gt;`}&lt;/svg&gt;&lt;/div&gt;&lt;div class="space-y-4"&gt;&lt;p class="font-serif text-sm leading-relaxed text-brandCream/80 text-center px-4"&gt;"${drink.desc}"&lt;/p&gt;&lt;div class="bg-brandCream/5 p-4 rounded-2xl border border-brandCream/10 space-y-3"&gt;&lt;span class="font-serif text-[10px] tracking-widest text-brandCream/50 uppercase block"&gt;&lt;i class="fa-solid fa-chart-simple mr-1"&gt;&lt;/i&gt; 감각 세부 지표&lt;/span&gt;&lt;div class="space-y-2.5"&gt;&lt;div class="flex items-center gap-4"&gt;&lt;span class="text-xs text-brandCream/70 font-serif w-12 text-right"&gt;단맛&lt;/span&gt;&lt;div class="flex-1 h-2 bg-brandInk/50 rounded-full overflow-hidden"&gt;&lt;div class="h-full bg-brandOrange transition-all duration-500" style="width: ${drink.flavor.sweet * 10}%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class="text-[10px] font-sans text-brandCream/40 w-4"&gt;${drink.flavor.sweet}&lt;/span&gt;&lt;/div&gt;&lt;div class="flex items-center gap-4"&gt;&lt;span class="text-xs text-brandCream/70 font-serif w-12 text-right"&gt;새콤함&lt;/span&gt;&lt;div class="flex-1 h-2 bg-brandInk/50 rounded-full overflow-hidden"&gt;&lt;div class="h-full bg-brandOrange transition-all duration-500" style="width: ${drink.flavor.acid * 10}%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class="text-[10px] font-sans text-brandCream/40 w-4"&gt;${drink.flavor.acid}&lt;/span&gt;&lt;/div&gt;&lt;div class="flex items-center gap-4"&gt;&lt;span class="text-xs text-brandCream/70 font-serif w-12 text-right"&gt;묵직함&lt;/span&gt;&lt;div class="flex-1 h-2 bg-brandInk/50 rounded-full overflow-hidden"&gt;&lt;div class="h-full bg-brandOrange transition-all duration-500" style="width: ${drink.flavor.heavy * 10}%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class="text-[10px] font-sans text-brandCream/40 w-4"&gt;${drink.flavor.heavy}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="grid grid-cols-2 gap-4 pt-2"&gt;&lt;div class="p-3 bg-brandCream/5 rounded-xl border border-brandCream/5 space-y-1"&gt;&lt;span class="text-[10px] text-brandCream/40 font-sans block"&gt;추천 공간&lt;/span&gt;&lt;span class="text-xs text-brandCream/90 font-serif font-semibold"&gt;${drink.space === 'hapjeong' ? '합정 Beats (2층 은신처)' : '청파 Breaths (골목 아지트)'}&lt;/span&gt;&lt;/div&gt;&lt;div class="p-3 bg-brandCream/5 rounded-xl border border-brandCream/5 space-y-1"&gt;&lt;span class="text-[10px] text-brandCream/40 font-sans block"&gt;페어링 안주&lt;/span&gt;&lt;span class="text-xs text-brandCream/90 font-serif font-semibold"&gt;${pairingFood.name} (${pairingFood.price})&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="pt-4 flex flex-col sm:flex-row gap-3 justify-between items-center border-t border-brandCream/10"&gt;&lt;button onclick="showSection('landing')" class="text-xs text-brandCream/50 hover:text-brandCream transition duration-300"&gt;&lt;i class="fa-solid fa-home mr-1"&gt;&lt;/i&gt; 메인 화면으로&lt;/button&gt;&lt;div class="flex gap-2"&gt;&lt;button onclick="showSection('finder')" class="bg-brandCream/10 hover:bg-brandCream/20 text-brandCream text-xs font-sans px-4 py-2.5 rounded-full transition duration-300"&gt;다시 탐색하기&lt;/button&gt;&lt;button onclick="showSection('menu-explorer')" class="bg-brandOrange hover:bg-brandOrange/80 text-brandCream text-xs font-serif px-5 py-2.5 rounded-full transition duration-300"&gt;전체 메뉴 보기 &lt;i class="fa-solid fa-arrow-right ml-1"&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = html;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>showSection('result');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// ================= MENU EXPLORER LOGIC =================</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let activeMenuFilter = 'all';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function renderMenuCards(data) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const grid = document.getElementById('menu-grid');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>let html = '';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>data.forEach(item =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const isSide = item.category === 'side-dish';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const isBeats = item.space === 'hapjeong';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>html += `&lt;div class="glass-panel p-5 rounded-2xl border border-brandCream/10 hover:border-brandCream/30 transition duration-300 flex flex-col justify-between group relative overflow-hidden"&gt;&lt;div class="absolute top-0 right-0 w-2 h-2 rounded-bl-lg ${isBeats ? 'bg-brandOrange' : 'bg-brandRoast'}"&gt;&lt;/div&gt;&lt;div class="space-y-3"&gt;&lt;div class="flex justify-between items-start gap-4"&gt;&lt;div class="space-y-1"&gt;&lt;span class="text-[9px] text-brandCream/40 font-sans tracking-widest uppercase block"&gt;${item.english}&lt;/span&gt;&lt;h3 class="text-base font-serif font-semibold text-brandCream group-hover:text-brandOrange transition duration-300"&gt;${item.name}&lt;/h3&gt;&lt;/div&gt;&lt;span class="font-serif text-sm text-brandCream/80"&gt;${item.price}&lt;/span&gt;&lt;/div&gt;&lt;p class="text-xs text-brandCream/60 font-serif leading-relaxed line-clamp-3"&gt;${item.desc}&lt;/p&gt;&lt;/div&gt;&lt;div class="flex justify-between items-center pt-4 border-t border-brandCream/5 mt-4 text-[10px]"&gt;&lt;div class="flex gap-1"&gt;${isSide ? `&lt;span class="bg-brandRoast/20 text-brandCream/60 px-2 py-0.5 rounded"&gt;안주&lt;/span&gt;` : `&lt;span class="bg-brandCream/5 text-brandCream/60 px-2 py-0.5 rounded"&gt;${item.abv}% Vol.&lt;/span&gt;`}&lt;span class="bg-brandCream/10 text-brandCream/80 px-2 py-0.5 rounded"&gt;${item.category === 'signature' ? '시그니처' : item.category === 'classic' ? '클래식' : item.category === 'non-alcoholic' ? '논알콜' : '기타'}&lt;/span&gt;&lt;/div&gt;&lt;button onclick="showResultPage(${JSON.stringify(item).replace(/"/g, '&amp;quot;')}, '상세 카드')" class="text-brandCream/40 hover:text-brandOrange hover:underline transition duration-300"&gt;자세히 보기 &lt;i class="fa-solid fa-chevron-right ml-0.5"&gt;&lt;/i&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (data.length === 0) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>html = `&lt;div class="col-span-1 md:col-span-2 text-center py-12 space-y-2"&gt;&lt;i class="fa-solid fa-ban text-brandCream/20 text-3xl"&gt;&lt;/i&gt;&lt;p class="text-sm font-serif text-brandCream/50"&gt;찾으시는 잔을 발견하지 못했습니다.&lt;/p&gt;&lt;/div&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>grid.innerHTML = html;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function filterMenu(category) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>activeMenuFilter = category;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.menu-filter-btn').forEach(btn =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('bg-brandOrange', 'text-brandCream', 'font-medium');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('border', 'border-brandCream/20', 'text-brandCream/70', 'hover:bg-brandCream/10');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const activeBtn = Array.from(document.querySelectorAll('.menu-filter-btn')).find(btn =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (category === 'all') return btn.innerText === '전체';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (category === 'signature') return btn.innerText === '시그니처';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (category === 'classic') return btn.innerText === '클래식';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (category === 'non-alcoholic') return btn.innerText === '논알콜';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (category === 'side-dish') return btn.innerText === '곁들임 안주';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (activeBtn) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>activeBtn.classList.remove('border', 'border-brandCream/20', 'text-brandCream/70', 'hover:bg-brandCream/10');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>activeBtn.classList.add('bg-brandOrange', 'text-brandCream', 'font-medium');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>let filtered = MENU_DB;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (category !== 'all') { filtered = MENU_DB.filter(m =&gt; m.category === category); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const searchQuery = document.getElementById('menu-search-input').value.toLowerCase();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (searchQuery) { filtered = filtered.filter(m =&gt; m.name.toLowerCase().includes(searchQuery) || m.desc.toLowerCase().includes(searchQuery)); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>renderMenuCards(filtered);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function searchMenu() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const query = document.getElementById('menu-search-input').value.toLowerCase();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>let filtered = MENU_DB;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (activeMenuFilter !== 'all') { filtered = MENU_DB.filter(m =&gt; m.category === activeMenuFilter); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>filtered = filtered.filter(m =&gt; m.name.toLowerCase().includes(query) || m.english.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query) || m.tags.some(tag =&gt; tag.toLowerCase().includes(query)));</p>
-<p class="p1"><span class="Apple-converted-space">            </span>renderMenuCards(filtered);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// ================= NAPKIN PROMOTION LOGIC =================</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const NAPKIN_STORAGE_KEY = '4yourbpm_napkins_v1';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function loadNapkins() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('napkin-scroller');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const data = localStorage.getItem(NAPKIN_STORAGE_KEY);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const napkins = data ? JSON.parse(data) : getMockNapkins();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('napkin-box-count').innerText = `${napkins.length} pieces`;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>let html = '';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>napkins.reverse().forEach(n =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>html += `&lt;div class="bg-brandCream text-brandInk p-4 rounded-xl shadow-md border border-brandRoast/10 relative overflow-hidden flex flex-col justify-between"&gt;&lt;div class="absolute inset-0 opacity-5 bg-[radial-gradient(#222428_1px,transparent_1px)] [background-size:8px_8px] pointer-events-none"&gt;&lt;/div&gt;&lt;p class="font-serif text-xs md:text-sm text-brandInk/90 leading-relaxed mb-4"&gt;"${n.text}"&lt;/p&gt;&lt;span class="text-[9px] text-brandRoast/50 font-sans text-right block"&gt;${n.date}&lt;/span&gt;&lt;/div&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p1"><span class="Apple-converted-space">            </span>list.innerHTML = html;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function getMockNapkins() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const mocks = [{ text: "비 오는 합정 2층 창가, 가로등 빛 아래서 마시는 진또닉은 위로가 되네요.", date: "2026.07.12" }, { text: "시험 치고 나와 한숨 돌리는 조용한 낮 자습 개방이 너무 고마워요.", date: "2026.07.15" }, { text: "설명이 필요 없는 사람들이 모인다는 말, 직접 마셔보고야 알게 됐어요.", date: "2026.07.19" }];</p>
-<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem(NAPKIN_STORAGE_KEY, JSON.stringify(mocks));</p>
-<p class="p1"><span class="Apple-converted-space">            </span>return mocks;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function submitNapkin(e) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const input = document.getElementById('napkin-text');</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const text = input.value.trim();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (text) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const data = localStorage.getItem(NAPKIN_STORAGE_KEY);</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const napkins = data ? JSON.parse(data) : [];</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const options = { year: 'numeric', month: '2-digit', day: '2-digit' };</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const today = new Date().toLocaleDateString('ko-KR', options).replace(/\s/g, '').slice(0, -1);</p>
-<p class="p1"><span class="Apple-converted-space">                </span>napkins.push({ text: text, date: today });</p>
-<p class="p1"><span class="Apple-converted-space">                </span>localStorage.setItem(NAPKIN_STORAGE_KEY, JSON.stringify(napkins));</p>
-<p class="p1"><span class="Apple-converted-space">                </span>input.value = '';</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('napkin-char-count').innerText = "0 / 150";</p>
-<p class="p1"><span class="Apple-converted-space">                </span>loadNapkins();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>showToast("당신의 사색이 여운함 속으로 고요하게 들어갔습니다.");</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('napkin-text').addEventListener('input', function() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('napkin-char-count').innerText = `${this.value.length} / 150`;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// ================= COZY SYNTHETIC AMBIENT (ASMR) =================</p>
-<p class="p1"><span class="Apple-converted-space">        </span>let audioCtx = null; let ambientPlaying = false; let rainNode = null; let vinylCrackNode = null;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function toggleAmbientSound() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (!ambientPlaying) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>audioCtx.resume();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>rainNode = createRainNode(); vinylCrackNode = createVinylNode();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>rainNode.gain.gain.setValueAtTime(0.08, audioCtx.currentTime);</p>
-<p class="p1"><span class="Apple-converted-space">                </span>vinylCrackNode.gain.gain.setValueAtTime(0.12, audioCtx.currentTime);</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('ambientStatusPing').classList.remove('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('ambientStatusDot').classList.remove('bg-gray-500');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('ambientStatusDot').classList.add('bg-brandOrange');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('ambientText').innerText = "ASMR 켜짐";</p>
-<p class="p1"><span class="Apple-converted-space">                </span>ambientPlaying = true;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (rainNode) rainNode.stop(); if (vinylCrackNode) vinylCrackNode.stop();</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('ambientStatusPing').classList.add('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('ambientStatusDot').classList.remove('bg-brandOrange');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('ambientStatusDot').classList.add('bg-gray-500');</p>
-<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('ambientText').innerText = "ASMR 켜기";</p>
-<p class="p1"><span class="Apple-converted-space">                </span>ambientPlaying = false;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function createRainNode() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const bufferSize = audioCtx.sampleRate * 2;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const output = noiseBuffer.getChannelData(0);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>let lastOut = 0.0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; bufferSize; i++) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>const white = Math.random() * 2 - 1;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>output[i] = (lastOut + (0.02 * white)) / 1.02; lastOut = output[i]; output[i] *= 3.5;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const source = audioCtx.createBufferSource(); source.buffer = noiseBuffer; source.loop = true;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const lpFilter = audioCtx.createBiquadFilter(); lpFilter.type = 'lowpass'; lpFilter.frequency.setValueAtTime(800, audioCtx.currentTime);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const hpFilter = audioCtx.createBiquadFilter(); hpFilter.type = 'highpass'; hpFilter.frequency.setValueAtTime(100, audioCtx.currentTime);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const gain = audioCtx.createGain();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>source.connect(lpFilter); lpFilter.connect(hpFilter); hpFilter.connect(gain); gain.connect(audioCtx.destination);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>source.start();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>return { stop: () =&gt; { source.stop(); }, gain: gain };</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function createVinylNode() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const bufferSize = audioCtx.sampleRate * 4;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const output = noiseBuffer.getChannelData(0);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; bufferSize; i++) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>output[i] = (Math.random() * 2 - 1) * 0.005;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>if (Math.random() &lt; 0.00015) {</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>const spikeSign = Math.random() &lt; 0.5 ? 1 : -1; const len = Math.floor(Math.random() * 5) + 3;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>for (let j = 0; j &lt; len; j++) { if (i + j &lt; bufferSize) output[i + j] += Math.sin(j / len * Math.PI) * 0.25 * spikeSign; }</p>
-<p class="p1"><span class="Apple-converted-space">                </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const source = audioCtx.createBufferSource(); source.buffer = noiseBuffer; source.loop = true;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const lpFilter = audioCtx.createBiquadFilter(); lpFilter.type = 'bandpass'; lpFilter.frequency.setValueAtTime(2000, audioCtx.currentTime);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const gain = audioCtx.createGain();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>source.connect(lpFilter); lpFilter.connect(gain); gain.connect(audioCtx.destination);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>source.start();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>return { stop: () =&gt; { source.stop(); }, gain: gain };</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<body class="font-sans selection:bg-brandOrange selection:text-brandCream custom-scrollbar">
+    <div id="custom-toast" class="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 glass-panel px-6 py-3 rounded-full text-xs text-brandCream border border-brandOrange/30 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-bell text-brandOrange"></i>
+        <span id="toast-message"></span>
+    </div>
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="ambientToggleBtn" onclick="toggleAmbientSound()" class="glass-panel text-xs px-3 py-2 rounded-full flex items-center gap-2 hover:bg-brandCream hover:text-brandInk transition duration-300">
+            <span class="relative flex h-2 w-2">
+                <span id="ambientStatusPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandOrange opacity-75 hidden"></span>
+                <span id="ambientStatusDot" class="relative inline-flex rounded-full h-2 w-2 bg-gray-500"></span>
+            </span>
+            <span id="ambientText">ASMR 켜기</span>
+        </button>
+    </div>
+    <nav class="fixed bottom-0 left-0 right-0 md:top-0 md:bottom-auto z-40 bg-brandInk/90 border-t md:border-t-0 md:border-b border-brandCream/10 backdrop-blur-md px-6 py-3">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="#" onclick="showSection('landing')" class="font-display font-semibold text-lg tracking-wider text-brandCream">
+                studio <span class="text-brandOrange font-bold">4bpm</span>
+            </a>
+            <div class="flex gap-4 md:gap-6 text-xs md:text-sm">
+                <button onclick="showSection('finder')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs md:hidden"></i>
+                    <span>취향 탐색</span>
+                </button>
+                <button onclick="showSection('bpm-meter')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1">
+                    <i class="fa-solid fa-heartbeat text-xs md:hidden"></i>
+                    <span>BPM 매칭</span>
+                </button>
+                <button onclick="showSection('photo-booth')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1">
+                    <i class="fa-solid fa-camera text-xs md:hidden"></i>
+                    <span>4yourBPM</span>
+                </button>
+                <button onclick="showSection('menu-explorer')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1">
+                    <i class="fa-solid fa-wine-glass text-xs md:hidden"></i>
+                    <span>전체 메뉴</span>
+                </button>
+                <button onclick="showSection('resonant-box')" class="hover:text-brandOrange transition duration-300 flex flex-col md:flex-row items-center gap-1">
+                    <i class="fa-solid fa-envelope-open-text text-xs md:hidden"></i>
+                    <span>여운함</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="min-h-screen pt-12 pb-24 md:pt-28 md:pb-12 max-w-4xl mx-auto px-4 flex flex-col justify-center">
+        <section id="sec-landing" class="screen-section py-8 animate-fade-in">
+            <div class="text-center space-y-8">
+                <div class="space-y-2">
+                    <p class="font-serif tracking-[0.3em] text-xs uppercase text-brandOrange font-semibold">느슨하게, 4 your BPM</p>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold tracking-tight text-brandCream">studio 4bpm</h1>
+                </div>
+                <div class="relative max-w-md mx-auto aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-brandCream/10 flex items-center justify-center p-6 bg-gradient-to-tr from-brandRoast/40 to-brandOrange/10">
+                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#F5EFE8_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    <div class="absolute w-48 h-48 rounded-full border border-dashed border-brandCream/20 pulse-slow flex items-center justify-center">
+                        <div class="w-36 h-36 rounded-full border border-brandOrange/30 flex items-center justify-center">
+                            <span class="font-display text-4xl text-brandCream/90 tracking-widest">BPM</span>
+                        </div>
+                    </div>
+                    <div class="z-10 text-center space-y-4 px-4">
+                        <p class="font-serif text-lg md:text-xl italic leading-relaxed text-brandCream">"문이 닫힐 때 긴장이 풀어지는 감각을 아는 사람들에게"</p>
+                        <p class="text-xs text-brandCream/60 tracking-wider">설명이 필요 없는 우리들의 시간, 온전히 나만의 박자에 머무는 밤.</p>
+                    </div>
+                </div>
+                <div class="max-w-lg mx-auto space-y-4 font-serif text-sm md:text-base leading-relaxed text-brandCream/80 text-center">
+                    <p>어떤 저녁은 산뜻하고 경쾌한 박자로 흘러가고(<span class="text-brandOrange font-semibold">Beats</span>),<br>또 어떤 저녁은 깊은 숨을 고르는 온기로 가득 찹니다(<span class="text-brandCream font-semibold">Breaths</span>).</p>
+                    <p class="text-xs text-brandCream/50 font-sans tracking-wide">오늘 당신의 심장 소리, 혹은 곁에 두고 싶은 무드에 어울리는 잔을 찾아드릴게요.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-sm mx-auto pt-4">
+                    <button onclick="showSection('finder')" class="w-full bg-brandOrange hover:bg-brandOrange/80 text-brandCream font-serif px-6 py-3 rounded-full shadow-lg transition duration-300 transform hover:-translate-y-1">나만의 칵테일 취향 찾기 <i class="fa-solid fa-circle-right ml-2 text-xs"></i></button>
+                    <button onclick="showSection('bpm-meter')" class="w-full bg-transparent hover:bg-brandCream hover:text-brandInk border border-brandCream/30 text-brandCream px-6 py-3 rounded-full transition duration-300 transform hover:-translate-y-1 text-sm font-sans">실시간 심박수(BPM) 매칭 <i class="fa-solid fa-heart-pulse ml-2 text-xs"></i></button>
+                </div>
+                <div class="pt-2">
+                    <button onclick="showSection('photo-booth')" class="text-xs tracking-wider text-brandOrange hover:underline pb-1 transition duration-300">지금 이 순간을 프레임 사진으로 남기기 (4yourBPM)</button>
+                </div>
+            </div>
+        </section>
+        <section id="sec-finder" class="screen-section py-8 hidden animate-fade-in">
+            <div class="max-w-xl mx-auto glass-panel p-8 rounded-3xl border border-brandCream/10 space-y-8 shadow-2xl relative">
+                <div class="flex justify-between items-center">
+                    <button onclick="showSection('landing')" class="text-xs text-brandCream/40 hover:text-brandCream transition duration-300"><i class="fa-solid fa-arrow-left mr-1"></i> 처음으로</button>
+                    <span id="quiz-progress-text" class="text-xs tracking-widest text-brandOrange font-semibold font-display">Q. 1 / 3</span>
+                </div>
+                <div id="quiz-flow" class="min-h-[250px] flex flex-col justify-between"></div>
+                <div class="flex justify-between items-center pt-4 border-t border-brandCream/10">
+                    <button id="quiz-prev-btn" onclick="prevQuizStep()" class="text-xs text-brandCream/60 hover:text-brandCream transition duration-300 hidden">이전 단계로</button>
+                    <div class="w-24 h-1 bg-brandCream/10 rounded-full overflow-hidden mx-auto">
+                        <div id="quiz-progress-bar" class="h-full bg-brandOrange transition-all duration-300" style="width: 33%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="sec-bpm-meter" class="screen-section py-8 hidden animate-fade-in">
+            <div class="max-w-xl mx-auto glass-panel p-8 rounded-3xl border border-brandCream/10 space-y-8 shadow-2xl text-center relative overflow-hidden">
+                <div class="space-y-2">
+                    <span class="text-xs tracking-[0.2em] text-brandOrange font-semibold font-serif">BPM CALIBRATOR</span>
+                    <h2 class="text-2xl font-serif font-semibold">내 가슴속 템포 두드리기</h2>
+                    <p class="text-xs text-brandCream/60 max-w-sm mx-auto">지금 가슴의 박동감, 혹은 오늘 밤 겪고 싶은 호흡의 템포에 맞춰 아래 패드를 주기적으로 탭해보세요.</p>
+                </div>
+                <div class="relative flex justify-center items-center py-6">
+                    <button id="tap-target" onclick="registerTap()" class="w-40 h-40 rounded-full bg-brandRoast/40 border-2 border-brandCream/30 hover:border-brandOrange active:scale-95 transition-all duration-150 flex flex-col justify-center items-center shadow-lg group relative">
+                        <div id="tap-glow" class="absolute inset-0 rounded-full bg-brandOrange/10 animate-ping opacity-0"></div>
+                        <i class="fa-solid fa-heartbeat text-3xl text-brandOrange group-hover:scale-110 transition duration-300"></i>
+                        <span class="text-xs text-brandCream/50 mt-2 font-sans tracking-widest font-semibold uppercase group-hover:text-brandCream">TAP HERE</span>
+                    </button>
+                </div>
+                <div class="space-y-1">
+                    <div class="text-xs text-brandCream/40 font-sans">CALCULATED BPM</div>
+                    <div id="bpm-display-value" class="text-5xl font-display font-semibold tracking-wider text-brandCream">--</div>
+                    <div id="bpm-status-text" class="text-xs text-brandOrange/80 tracking-widest font-serif">아직 측정된 박자가 없습니다. (최소 3번 이상 탭)</div>
+                </div>
+                <div class="pt-4 flex justify-center gap-4">
+                    <button onclick="resetBpm()" class="text-xs text-brandCream/40 hover:text-brandCream transition duration-300"><i class="fa-solid fa-arrow-rotate-left mr-1"></i> 초기화</button>
+                    <button id="bpm-result-btn" onclick="matchBpmResult()" class="bg-brandOrange text-brandCream font-serif px-6 py-2 rounded-full text-xs hover:bg-brandOrange/80 disabled:opacity-40 disabled:cursor-not-allowed transition duration-300" disabled>이전 박자에 어울리는 잔 처방받기 <i class="fa-solid fa-circle-check ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+        <section id="sec-photo-booth" class="screen-section py-8 hidden animate-fade-in">
+            <div class="max-w-xl mx-auto glass-panel p-6 md:p-8 rounded-3xl border border-brandCream/10 space-y-6 shadow-2xl text-center">
+                <div class="space-y-2">
+                    <span class="text-xs tracking-[0.3em] text-brandOrange font-semibold font-serif">MOMENT MEMORY</span>
+                    <h2 class="text-2xl font-serif font-bold">4yourBPM</h2>
+                    <p class="text-xs text-brandCream/60 max-w-sm mx-auto">오늘 밤 당신의 사색과 무드를 시그니처 프레임에 담아 소중한 한 장의 순간으로 기록해 보세요.</p>
+                </div>
+                <div class="relative w-[320px] h-[400px] mx-auto bg-brandInk border border-brandCream/20 rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
+                    <video id="booth-webcam" autoplay playsinline class="absolute inset-0 w-full h-full object-cover scale-x-[-1]"></video>
+                    <div id="live-frame-overlay" class="absolute inset-0 border-[14px] border-brandCream/95 flex flex-col justify-end p-3 pointer-events-none z-10 font-sans">
+                        <div class="text-left text-brandInk pl-1 pb-1">
+                            <span class="font-display font-bold text-[10px] tracking-widest">studio 4bpm</span>
+                        </div>
+                    </div>
+                    <div id="cam-fallback-msg" class="z-0 p-4 text-xs text-brandCream/40 space-y-2">
+                        <i class="fa-solid fa-video-slash text-2xl block text-brandOrange/60 mb-1"></i>
+                        <span>카메라를 활성화하고 권한을 허용해 주세요.</span>
+                    </div>
+                </div>
+                <div class="flex gap-3 justify-center max-w-xs mx-auto">
+                    <button id="start-cam-btn" onclick="initWebcam()" class="flex-1 bg-transparent border border-brandCream/30 hover:bg-brandCream/10 text-brandCream py-2 rounded-xl text-xs transition duration-300"><i class="fa-solid fa-video mr-1"></i> 카메라 켜기</button>
+                    <button id="take-photo-btn" onclick="captureSnapshot()" class="flex-1 bg-brandOrange hover:bg-brandOrange/80 text-brandCream font-serif py-2 rounded-xl text-xs transition duration-300 shadow-md">4yourBPM 촬영 <i class="fa-solid fa-camera ml-1 text-[10px]"></i></button>
+                </div>
+                <canvas id="snapshot-synthesizer" style="display:none;"></canvas>
+                <div id="booth-result-display" class="pt-2 hidden space-y-3 border-t border-brandCream/10 animate-fade-in">
+                    <h3 class="text-xs font-serif tracking-widest text-brandCream/50 uppercase"><i class="fa-solid fa-image mr-1 text-brandOrange"></i> 인화된 결과물 확인</h3>
+                    <div class="flex flex-col items-center gap-3">
+                        <img id="booth-final-img" class="w-[200px] rounded-lg shadow-2xl border border-brandCream/10" alt="Captured Piece">
+                        <a id="booth-download-link" href="#" download="studio4bpm_moment.png" class="bg-brandRoast hover:bg-brandRoast/80 text-brandCream font-serif text-xs px-6 py-2 rounded-full transition duration-300 shadow">내 갤러리에 저장하기 <i class="fa-solid fa-download ml-1 text-[10px]"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="sec-result" class="screen-section py-8 hidden animate-fade-in"><div id="result-card-container"></div></section>
+        <section id="sec-menu-explorer" class="screen-section py-8 hidden animate-fade-in">
+            <div class="space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="text-xs tracking-[0.3em] text-brandOrange font-semibold font-serif">DIGITAL MENU BOARD</span>
+                    <h2 class="text-3xl font-serif font-bold">studio 4bpm의 서사적인 잔들</h2>
+                    <p class="text-xs text-brandCream/60 max-w-md mx-auto">자유롭게 카테고리를 골라 도수와 맛의 비율을 훑어보세요. 원하시는 잔을 선택하시면 가벼운 안내가 펼쳐집니다.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 justify-center py-2">
+                    <button onclick="filterMenu('all')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 bg-brandOrange text-brandCream font-medium">전체</button>
+                    <button onclick="filterMenu('signature')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 border border-brandCream/20 text-brandCream/70 hover:bg-brandCream/10">시그니처</button>
+                    <button onclick="filterMenu('classic')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 border border-brandCream/20 text-brandCream/70 hover:bg-brandCream/10">클래식</button>
+                    <button onclick="filterMenu('non-alcoholic')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 border border-brandCream/20 text-brandCream/70 hover:bg-brandCream/10">논알콜</button>
+                    <button onclick="filterMenu('side-dish')" class="menu-filter-btn px-4 py-1.5 rounded-full text-xs transition duration-300 border border-brandCream/20 text-brandCream/70 hover:bg-brandCream/10">곁들임 안주</button>
+                </div>
+                <div class="relative max-w-sm mx-auto">
+                    <span class="absolute inset-y-0 left-3 flex items-center text-brandCream/30 text-xs"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" id="menu-search-input" oninput="searchMenu()" placeholder="궁금한 칵테일/키워드를 입력해 보세요..." class="w-full bg-brandCream/5 border border-brandCream/10 focus:border-brandOrange rounded-full pl-9 pr-4 py-2 text-xs text-brandCream placeholder:text-brandCream/30 focus:outline-none transition duration-300">
+                </div>
+                <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4"></div>
+            </div>
+        </section>
+        <section id="sec-resonant-box" class="screen-section py-8 hidden animate-fade-in">
+            <div class="max-w-xl mx-auto glass-panel p-8 rounded-3xl border border-brandCream/10 space-y-8 shadow-2xl relative">
+                <div class="text-center space-y-2">
+                    <span class="text-xs tracking-[0.3em] text-brandOrange font-semibold font-serif">A-4 PROMOTION</span>
+                    <h2 class="text-2xl font-serif font-bold">여운함 (餘韻函)</h2>
+                    <p class="text-xs text-brandCream/60 max-w-sm mx-auto">누가 썼는지 알지 못하는, 매달 말 수집되어 12월 연말 송년의 밤에 소리 없이 낭독될 익명의 문장들입니다. 오늘의 가벼운 생각을 냅킨에 담아 던져주세요.</p>
+                </div>
+                <form id="napkin-form" onsubmit="submitNapkin(event)" class="space-y-4">
+                    <div class="relative bg-brandCream text-brandInk p-6 rounded-2xl shadow-inner border border-brandRoast/10 aspect-[4/3] flex flex-col justify-between">
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#222428_1.5px,transparent_1.5px)] [background-size:12px_12px] rounded-2xl pointer-events-none"></div>
+                        <div class="relative z-10 w-full">
+                            <span class="font-serif text-[10px] tracking-widest text-brandRoast/60 block mb-2"><i class="fa-solid fa-pen-nib mr-1"></i> 익명의 한 줄 기록</span>
+                            <textarea id="napkin-text" rows="4" maxlength="150" placeholder="과시하거나 증명할 필요 없는 편안한 공간에서, 당신은 어떤 박자로 숨쉬고 있나요? 느슨하게 적어주세요." class="w-full bg-transparent border-none focus:ring-0 focus:outline-none resize-none font-serif text-sm md:text-base text-brandInk placeholder:text-brandInk/40 leading-relaxed" required></textarea>
+                        </div>
+                        <div class="relative z-10 flex justify-between items-center text-[10px] font-sans text-brandRoast/60 border-t border-brandRoast/10 pt-2">
+                            <span>studio 4bpm napkin memory</span>
+                            <span id="napkin-char-count">0 / 150</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-brandRoast hover:bg-brandRoast/80 text-brandCream font-serif py-3 rounded-xl transition duration-300 text-sm shadow-md">익명 여운함에 흘려넣기 <i class="fa-solid fa-paper-plane ml-1 text-xs"></i></button>
+                </form>
+                <div class="space-y-4 pt-6 border-t border-brandCream/10">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xs font-serif tracking-widest text-brandCream/60 uppercase">최근 모인 여운들의 조각</h3>
+                        <span id="napkin-box-count" class="text-xs text-brandOrange font-semibold">0 pieces</span>
+                    </div>
+                    <div id="napkin-scroller" class="grid grid-cols-1 gap-3 max-h-[200px] overflow-y-auto pr-2 custom-scrollbar"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        function showToast(message) {
+            const toast = document.getElementById('custom-toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+            toast.classList.add('opacity-100');
+            setTimeout(() => { toast.classList.remove('opacity-100'); toast.classList.add('opacity-0', 'pointer-events-none'); }, 3000);
+        }
+    </script>
+    <script>
+        const MENU_DB = [
+            { id: 'earl-grey', name: '얼그레이 진토닉', english: 'Earl Grey Gin Tonic', abv: 7.2, price: '10,-', category: 'signature', space: 'cheongpa', tags: ['Cozy', 'Citrus', 'Light'], flavor: { sweet: 5, acid: 4, heavy: 3 }, desc: '스튜디오 포비피엠의 일품 시그니처. 향긋한 얼그레이 홍차 티백이 천천히 우러나는 정갈하고 우아한 진토닉입니다.' },
+            { id: 'neogimo', name: '너기모 (너를 기억하게 하는 모든 것들)', english: 'Neogimo', abv: 10, price: '14,-', category: 'signature', space: 'cheongpa', tags: ['Sweet', 'Floral', 'Rich'], flavor: { sweet: 8, acid: 3, heavy: 6 }, desc: '이름마저 감성적인 4bpm만의 특색 칵테일. 당신을 기억하는 조용한 생각들이 잔 속에 가만히 내려앉습니다.' },
+            { id: 'strong-cinnamon', name: '스트롱 시나몬', english: 'Strong Cinnamon', abv: 25.8, price: '14,-', category: 'signature', space: 'cheongpa', tags: ['Warm', 'Spicy', 'Strong'], flavor: { sweet: 6, acid: 1, heavy: 9 }, desc: '33도 시나몬 위스키 베이스. 달콤한 시나몬 시럽과 알싸하고 묵직한 스모키함이 거친 하루 끝의 위로가 되어 줍니다.' },
+            { id: 'woman-in-black', name: '우먼 인 블랙', english: 'Woman in Black', abv: 22.3, price: '11,-', category: 'signature', space: 'hapjeong', tags: ['Floral', 'Sparkling', 'Elegant'], flavor: { sweet: 7, acid: 4, heavy: 7 }, desc: '붉은 장미빛 비주얼에 고급스러운 꽃의 아로마를 가득 올린 칵테일. 스파클링 와인의 산뜻함이 킥을 더합니다. (한정 수량)' },
+            { id: 'jin-ttonic', name: '진또닉', english: 'Premium Gin & Tonic', abv: 8.3, price: '15,-', category: 'signature', space: 'hapjeong', tags: ['Citrus', 'Bubbly', 'Refreshing'], flavor: { sweet: 4, acid: 7, heavy: 2 }, desc: '생제르망 프리미엄 엘더플라워 리큐르를 가미하여, 한층 더 섬세하고 고급스러운 싱그러움을 담은 진토닉.' },
+            { id: 'maewol', name: '매월', english: 'Mae-wol', abv: 4.3, price: '11,-', category: 'signature', space: 'cheongpa', tags: ['Floral', 'Sweet', 'Grape'], flavor: { sweet: 9, acid: 2, heavy: 4 }, desc: '꼬냑과 셰리와인의 묵직하고 향긋한 터치 속에서 가만히 퍼지는 기분 좋은 달콤함.' },
+            { id: 'green-apple', name: '풋사과', english: 'Green Apple', abv: 10, price: '11,-', category: 'signature', space: 'hapjeong', tags: ['Fruity', 'Citrus', 'Sweet'], flavor: { sweet: 7, acid: 6, heavy: 3 }, desc: '싱그러운 풋사과의 단맛과 부드러운 리치 리큐르의 조화. 가벼우면서도 위안이 되는 청아한 맛.' },
+            { id: 'poison-apple', name: '독사과', english: 'Poison Apple', abv: 13.5, price: '12,-', category: 'signature', space: 'hapjeong', tags: ['Sharp', 'Tequila', 'Tart'], flavor: { sweet: 5, acid: 6, heavy: 5 }, desc: '풋사과 베이스에 실버 데킬라의 야성미를 가미했습니다. 귀여운 반전이 숨어 있는 쌉쌀함.' },
+            { id: 'black-tea-sparkling', name: '블랙티 스파클링', english: 'Black Tea Sparkling', abv: 7.3, price: '12,-', category: 'signature', space: 'hapjeong', tags: ['Herbal', 'Fizzy', 'Light'], flavor: { sweet: 5, acid: 5, heavy: 3 }, desc: '홍차 리큐르, 보드카, 토닉워터의 산뜻하고 청량한 3중주. 달달하면서 가볍게 즐기기 좋습니다.' },
+            { id: 'red-medicine', name: '빨간약', english: 'Red Medicine', abv: 4.6, price: '10,-', category: 'signature', space: 'hapjeong', tags: ['Fruity', 'Very Sweet', 'Cozy'], flavor: { sweet: 10, acid: 2, heavy: 1 }, desc: '달콤한 주스 같은 가벼운 칵테일. 글라스 림에 묻은 보드라우선 설탕 입자가 마음의 상처를 부드럽게 감싸 줍니다.' },
+            { id: 'parisienne', name: '파리지엔느', english: 'Parisienne', abv: 30, price: '14,-', category: 'signature', space: 'cheongpa', tags: ['Heavy', 'Sweet', 'Martini'], flavor: { sweet: 6, acid: 3, heavy: 8 }, desc: '블랙커런트(카시스)의 오묘한 단맛에 베르무트의 허브 아로마가 진하게 교차하는 차갑고 묵직한 마티니.' },
+            { id: 'spicy-flower', name: '스파이시 플라워', english: 'Spicy Flower', abv: 36.2, price: '12,-', category: 'signature', space: 'cheongpa', tags: ['Spicy', 'Strong', 'Floral'], flavor: { sweet: 4, acid: 4, heavy: 9 }, desc: '70도 론디아즈 럼의 강력함 위에 엘더플라워의 우아함을 흘려넣었습니다. 한 모금에 목덜미가 서늘해집니다.' },
+            { id: 'sisterhood', name: '시스터 후드', english: 'Sisterhood', abv: 27, price: '13,-', category: 'signature', space: 'cheongpa', tags: ['Dry', 'Sour', 'Citrus'], flavor: { sweet: 3, acid: 8, heavy: 7 }, desc: '레몬의 쨍한 신맛과 몰트 위스키의 부드럽고 쌉쌀한 드라이함이 균형을 잡습니다. 가볍지 않은 정서의 한 잔.' },
+            { id: 'day-end', name: '하루 끝', english: 'End of Day', abv: 31.7, price: '12,-', category: 'signature', space: 'cheongpa', tags: ['Strong', 'Creamy', 'Bitter'], flavor: { sweet: 4, acid: 1, heavy: 9 }, desc: '보드카로 시원하게 휘저은 마티니 스타일. 힘겨운 하루의 마침표로 다크 초콜릿 한 조각과 훌륭한 짝을 이룹니다.' },
+            { id: 'tomatoma', name: '토마토마', english: 'Tomatoma', abv: 5.2, price: '10,-', category: 'signature', space: 'hapjeong', tags: ['Savory', 'Sweet', 'Bubbly'], flavor: { sweet: 6, acid: 4, heavy: 3 }, desc: '아이스크림 토마토마에서 영감을 받은 단짠 매력의 칵테일. 토마토의 수줍은 단맛이 기분 좋게 맴돕니다.' },
+            { id: 'womanizer', name: '우머나이저', english: 'Womanizer', abv: 12.6, price: '11,-', category: 'signature', space: 'cheongpa', tags: ['Nutty', 'Creamy', 'Sweet'], flavor: { sweet: 7, acid: 1, heavy: 6 }, desc: '커피, 아몬드, 코코아 리큐르 위에 풍부한 밀크를 블렌딩했습니다. 부드러운 향취 끝에 오크의 뉘앙스가 여운을 남깁니다.' },
+            { id: 'milktiffin', name: '밀크티핀', english: 'Milktiffin', abv: 8.6, price: '10,-', category: 'signature', space: 'cheongpa', tags: ['Creamy', 'Sweet', 'Cozy'], flavor: { sweet: 8, acid: 1, heavy: 5 }, desc: '밀크티보다 진짜 밀크티 같은 부드러움. 벨벳 같은 실크 우유 거품을 가득 올려 혀끝을 안락하게 덮어줍니다.' },
+            { id: 'little-match', name: '리틀 매치', english: 'Little Match', abv: 11.6, price: '16,-', category: 'signature', space: 'cheongpa', tags: ['Smoky', 'Spicy', 'Warm'], flavor: { sweet: 5, acid: 3, heavy: 7 }, desc: '성냥이 타들어 갈 때의 스모키하고 알싸한 아로마와 개운한 진저에일이 입안 가득 감각적인 대비를 안겨줍니다.' },
+            { id: 'negroni', name: '클래식 네그로니', english: 'Classic Negroni', abv: 26.7, price: '15,-', category: 'classic', space: 'cheongpa', tags: ['Bitter', 'Sweet', 'Dry'], flavor: { sweet: 4, acid: 5, heavy: 8 }, desc: '드라이 진, 캄파리, 스위트 베르무트의 이탈리안 삼중주. 묵직한 허브와 오렌지필의 쌉싸름함이 깊게 울려 퍼집니다.' },
+            { id: 'non-raspberry', name: '(논알콜) 라즈베리 로즈토닉', english: 'Non-Alcoholic Raspberry Rose Tonic', abv: 0, price: '10,-', category: 'non-alcoholic', space: 'hapjeong', tags: ['Sweet', 'Floral', 'Fresh'], flavor: { sweet: 8, acid: 5, heavy: 2 }, desc: '프랑스 샹달프 라즈베리 잼과 장미 플로럴 시럽의 우아한 마리아주. 무알콜로 가만히 누리는 로맨틱한 향조.' },
+            { id: 'non-tomatoma', name: '(논알콜) 토마토마', english: 'Non-Alcoholic Tomatoma', abv: 0, price: '10,-', category: 'non-alcoholic', space: 'hapjeong', tags: ['Savory', 'Sweet', 'Refreshing'], flavor: { sweet: 6, acid: 4, heavy: 2 }, desc: '알코올을 완전히 걷어내고, 토마토마 슬러시의 순수하고 편안한 달콤함과 감칠맛만 오롯이 담았습니다.' },
+            { id: 'mushroom-tapas', name: '양송이 타파스', english: 'Mushroom Tapas', abv: 0, price: '23,-', category: 'side-dish', space: 'cheongpa', tags: ['Hot', 'Savory', 'Signature Food'], flavor: { sweet: 2, acid: 2, heavy: 8 }, desc: '스페인 헤밍웨이 단골집의 레시피를 포비피엠식으로 구현. 오븐에 노릇하게 구워 즙을 가득 채운 버섯과 스페인 초리조의 만남.' },
+            { id: 'ollitoma', name: '올리토마 마리네이드', english: 'Ollitoma Marinade', abv: 0, price: '20,-', category: 'side-dish', space: 'hapjeong', tags: ['Fresh', 'Acidic', 'Cheese'], flavor: { sweet: 4, acid: 7, heavy: 4 }, desc: '수제 올리브 타프나드 소스와 달콤새콤하게 저민 토마토 마리네이드, 부드러운 리코타 치즈를 크래커에 얹어 한입에.' },
+            { id: 'vege-oil-grill', name: '야채 오일 구이', english: 'Grilled Vegetable Salad', abv: 0, price: '16,-', category: 'side-dish', space: 'cheongpa', tags: ['Warm', 'Vegan-friendly', 'Savory'], flavor: { sweet: 3, acid: 3, heavy: 5 }, desc: '포비피엠의 시그니처 웜 디시. 느타리버섯, 브로콜리, 신선한 양배추를 팬에 바삭하고 은은한 오일 풍미로 구웠습니다.' }
+        ];
+        let currentScreen = 'landing'; let quizAnswers = { tempo: '', note: '', proof: '' }; let quizStep = 1; let tapTimes = []; let calculatedBpm = 0; let localStream = null;
+        function showSection(sectionId) {
+            document.querySelectorAll('.screen-section').forEach(sec => sec.classList.add('hidden'));
+            const targetSec = document.getElementById(`sec-${sectionId}`);
+            if (targetSec) { targetSec.classList.remove('hidden'); currentScreen = sectionId; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            if (sectionId !== 'photo-booth') { stopWebcam(); }
+            if (sectionId === 'finder') { resetQuiz(); } else if (sectionId === 'menu-explorer') { renderMenuCards(MENU_DB); } else if (sectionId === 'resonant-box') { loadNapkins(); }
+        }
+        const QUIZ_QUESTIONS = {
+            1: { title: "오늘 저녁, 당신이 머무르고 싶은 마음의 온도는?", type: "tempo", options: [{ value: "breaths", text: "정적이면서 따뜻하게 숨을 고르고 싶어요 (Cheongpa style)", icon: "fa-regular fa-face-frown-open" }, { value: "beats", text: "산뜻하고 흐르듯이 가벼운 리듬을 타고 싶어요 (Hapjeong style)", icon: "fa-solid fa-wand-magic-sparkles" }] },
+            2: { title: "입안 가득 흘려보내고 싶은 감각의 향조는?", type: "note", options: [{ value: "sweet", text: "고민 없이 안아주는 달콤함과 부드러움", icon: "fa-solid fa-cookie" }, { value: "citrus", text: "코끝을 씻어주는 새콤함과 청량한 탄산감", icon: "fa-solid fa-lemon" }, { value: "heavy", text: "생각을 더 깊게 밀어 넣어줄 쌉쌀함과 훈연 향", icon: "fa-solid fa-smog" }] },
+            3: { title: "잔 안에 담고 싶은 알코올의 선명도는?", type: "proof", options: [{ value: "non-alcohol", text: "취하고 싶지 않은, 가벼운 대화와 위안 (0도)", icon: "fa-solid fa-mug-hot" }, { value: "low-medium", text: "기분 좋게 흐트러지는 안락한 온기 (5도~15도)", icon: "fa-solid fa-wine-glass" }, { value: "high", text: "단단하고 묵직하게 하루를 매듭지을 온전함 (18도 이상)", icon: "fa-solid fa-whiskey-glass" }] }
+        };
+        function resetQuiz() { quizStep = 1; quizAnswers = { tempo: '', note: '', proof: '' }; renderQuizStep(); }
+        function renderQuizStep() {
+            const qData = QUIZ_QUESTIONS[quizStep]; const flowDiv = document.getElementById('quiz-flow');
+            document.getElementById('quiz-progress-text').innerText = `Q. ${quizStep} / 3`; document.getElementById('quiz-progress-bar').style.width = `${quizStep * 33.3}%`;
+            let html = `<div class="space-y-6"><h3 class="text-lg md:text-xl font-serif font-semibold text-brandCream leading-relaxed text-center">${qData.title}</h3><div class="space-y-3">`;
+            qData.options.forEach(opt => {
+                const isSelected = quizAnswers[qData.type] === opt.value;
+                html += `<button onclick="selectQuizOption('${qData.type}', '${opt.value}')" class="w-full text-left p-4 rounded-xl transition duration-300 flex items-center gap-4 ${isSelected ? 'bg-brandOrange text-brandCream border border-transparent' : 'bg-brandCream/5 hover:bg-brandCream/10 border border-brandCream/10 text-brandCream/90'}"><div class="w-8 h-8 rounded-full flex items-center justify-center bg-brandInk/20"><i class="${opt.icon} text-xs"></i></div><span class="text-xs md:text-sm font-medium flex-1">${opt.text}</span></button>`;
+            });
+            html += `</div></div>`; flowDiv.innerHTML = html;
+            const prevBtn = document.getElementById('quiz-prev-btn'); if (quizStep > 1) { prevBtn.classList.remove('hidden'); } else { prevBtn.classList.add('hidden'); }
+        }
+        function selectQuizOption(type, value) { quizAnswers[type] = value; setTimeout(() => { if (quizStep < 3) { quizStep++; renderQuizStep(); } else { evaluateQuizResult(); } }, 250); }
+        function prevQuizStep() { if (quizStep > 1) { quizStep--; renderQuizStep(); } }
+        function evaluateQuizResult() {
+            let matched = null;
+            if (quizAnswers.proof === 'non-alcohol') {
+                if (quizAnswers.note === 'sweet') { matched = MENU_DB.find(m => m.id === 'non-raspberry'); } else { matched = MENU_DB.find(m => m.id === 'non-tomatoma'); }
+            } else {
+                let pool = MENU_DB.filter(m => m.abv > 0 && m.category !== 'side-dish'); pool = pool.filter(m => m.space === (quizAnswers.tempo === 'beats' ? 'hapjeong' : 'cheongpa'));
+                if (quizAnswers.proof === 'low-medium') { pool = pool.filter(m => m.abv <= 15); } else if (quizAnswers.proof === 'high') { pool = pool.filter(m => m.abv > 15); }
+                if (pool.length > 0) {
+                    pool.sort((a, b) => {
+                        if (quizAnswers.note === 'sweet') return b.flavor.sweet - a.flavor.sweet;
+                        if (quizAnswers.note === 'citrus') return b.flavor.acid - a.flavor.acid;
+                        return b.flavor.heavy - a.flavor.heavy;
+                    }); matched = pool[0];
+                }
+            }
+            if (!matched) matched = MENU_DB.find(m => m.id === 'earl-grey'); showResultPage(matched, "취향 분석 처방");
+        }
+        function registerTap() {
+            const now = Date.now(); tapTimes.push(now); const glow = document.getElementById('tap-glow');
+            glow.classList.remove('opacity-0'); glow.classList.add('opacity-100'); setTimeout(() => { glow.classList.remove('opacity-100'); glow.classList.add('opacity-0'); }, 100);
+            if (tapTimes.length > 10) tapTimes.shift();
+            if (tapTimes.length >= 3) {
+                let intervals = []; for (let i = 1; i < tapTimes.length; i++) { intervals.push(tapTimes[i] - tapTimes[i - 1]); }
+                const avgInterval = intervals.reduce((sum, val) => sum + val, 0) / intervals.length; calculatedBpm = Math.round(60000 / avgInterval);
+                document.getElementById('bpm-display-value').innerText = calculatedBpm;
+                let statusText = ""; if (calculatedBpm < 70) { statusText = "고요하고 깊은 정적 (Cheongpa style) — 매우 차분함"; } else if (calculatedBpm <= 90) { statusText = "안락하고 평화로운 박자 (Cozy Balance) — 평온함"; } else { statusText = "쾌적하고 활기찬 리듬 (Hapjeong style) — 경쾌함"; }
+                document.getElementById('bpm-status-text').innerText = statusText; document.getElementById('bpm-result-btn').disabled = false;
+            } else { document.getElementById('bpm-status-text').innerText = `더 두드려 주세요 (${3 - tapTimes.length}번 더)`; }
+        }
+        function resetBpm() { tapTimes = []; calculatedBpm = 0; document.getElementById('bpm-display-value').innerText = "--"; document.getElementById('bpm-status-text').innerText = "아직 측정된 박자가 없습니다. (최소 3번 이상 탭)"; document.getElementById('bpm-result-btn').disabled = true; }
+        function matchBpmResult() {
+            let matched = null; if (calculatedBpm < 70) { matched = MENU_DB.find(m => m.id === 'day-end'); } else if (calculatedBpm <= 90) { matched = MENU_DB.find(m => m.id === 'earl-grey'); } else { matched = MENU_DB.find(m => m.id === 'jin-ttonic'); }
+            showResultPage(matched, `측정된 심박수 (${calculatedBpm} BPM) 처방`);
+        }
+        function initWebcam() {
+            const video = document.getElementById('booth-webcam'); const fallbackMsg = document.getElementById('cam-fallback-msg'); if (localStream) { stopWebcam(); }
+            navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 800 }, facingMode: "user" } })
+            .then(stream => { localStream = stream; video.srcObject = stream; fallbackMsg.classList.add('hidden'); showToast("웹캠이 성공적으로 연결되었습니다."); })
+            .catch(err => { console.error("카메라 연결 실패:", err); showToast("카메라를 켤 수 없습니다. 권한 설정을 확인하세요."); });
+        }
+        function stopWebcam() {
+            if (localStream) { localStream.getTracks().forEach(track => track.stop()); localStream = null; }
+            const video = document.getElementById('booth-webcam'); if (video) video.srcObject = null;
+            const fallback = document.getElementById('cam-fallback-msg'); if (fallback) fallback.classList.remove('hidden');
+        }
+        function captureSnapshot() {
+            const video = document.getElementById('booth-webcam'); if (!localStream || video.readyState !== video.HAVE_ENOUGH_DATA) { showToast("먼저 카메라를 켜고 화면이 나올 때까지 기다려주세요."); return; }
+            const canvas = document.getElementById('snapshot-synthesizer'); const ctx = canvas.getContext('2d'); const outW = 640; const outH = 800; canvas.width = outW; canvas.height = outH;
+            ctx.translate(outW, 0); ctx.scale(-1, 1); ctx.drawImage(video, 0, 0, outW, outH); ctx.setTransform(1, 0, 0, 1, 0, 0);
+            const bSize = 24; ctx.fillStyle = "rgba(245, 239, 232, 0.98)"; ctx.fillRect(0, 0, outW, bSize); ctx.fillRect(0, outH - 90, outW, 90); ctx.fillRect(0, 0, bSize, outH); ctx.fillRect(outW - bSize, 0, bSize, outH);
+            ctx.fillStyle = "#222428"; ctx.textBaseline = "middle"; ctx.font = "bold 24px 'Cinzel', serif"; ctx.letterSpacing = "4px"; ctx.fillText("studio 4bpm", 40, outH - 45);
+            const dataUrl = canvas.toDataURL('image/png'); document.getElementById('booth-final-img').src = dataUrl; document.getElementById('booth-download-link').href = dataUrl; document.getElementById('booth-result-display').classList.remove('hidden');
+            showToast("4yourBPM이 성공적으로 기록되었습니다. 아래에서 다운로드하세요!");
+        }
+        function showResultPage(drink, sourceTitle) {
+            const container = document.getElementById('result-card-container'); const isBeats = drink.space === 'hapjeong'; const pairingFood = drink.category === 'non-alcoholic' ? MENU_DB.find(m => m.id === 'ollitoma') : (isBeats ? MENU_DB.find(m => m.id === 'ollitoma') : MENU_DB.find(m => m.id === 'vege-oil-grill'));
+            const html = `<div class="max-w-xl mx-auto glass-panel rounded-3xl overflow-hidden shadow-2xl border border-brandCream/10 relative"><div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${isBeats ? 'from-brandOrange to-brandOrange/80' : 'from-brandRoast to-brandRoast/80'}"></div><div class="p-8 space-y-8"><div class="flex justify-between items-center text-xs"><span class="tracking-widest font-serif text-brandCream/40">${sourceTitle}</span><span class="px-3 py-1 rounded-full text-[10px] font-sans tracking-widest font-semibold uppercase ${isBeats ? 'bg-brandOrange/20 text-brandOrange' : 'bg-brandCream/10 text-brandCream/80'}">${drink.space === 'hapjeong' ? 'Hapjeong Beats 🍊' : 'Cheongpa Breaths 🕯️'}</span></div><div class="text-center space-y-3"><p class="text-xs text-brandCream/50 font-sans tracking-widest">${drink.english}</p><h2 class="text-3xl font-serif font-bold text-brandCream">${drink.name}</h2><div class="flex justify-center gap-2 pt-1">${drink.tags.map(tag => `<span class="bg-brandCream/5 border border-brandCream/10 text-brandCream/70 text-[10px] font-sans px-2.5 py-0.5 rounded-full">${tag}</span>`).join('')}<span class="bg-brandCream/10 text-brandCream text-[10px] font-sans px-2.5 py-0.5 rounded-full font-bold">${drink.abv}% Vol.</span></div></div><div class="relative py-4 flex justify-center"><div class="absolute inset-0 opacity-10 bg-[radial-gradient(#F5EFE8_1px,transparent_1px)] [background-size:12px_12px] rounded-2xl pointer-events-none"></div><svg class="w-32 h-32 text-brandCream" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">${isBeats ? `<path d="M 30,30 L 70,30 C 70,55 30,55 30,30 Z" fill="none" stroke-width="2"/><line x1="50" y1="52" x2="50" y2="80" stroke-width="2" /><path d="M 38,80 L 62,80" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="42" r="3" fill="#E36C3A" stroke="none" /><circle cx="55" cy="36" r="1.5" fill="#E36C3A" stroke="none" />` : `<path d="M 35,25 L 65,25 L 60,75 L 40,75 Z" fill="none" stroke-width="2"/><line x1="38" y1="45" x2="62" y2="45" stroke-dasharray="3 3" /><rect x="46" y="50" width="8" height="15" rx="1" fill="none" stroke-width="1"/>`}</svg></div><div class="space-y-4"><p class="font-serif text-sm leading-relaxed text-brandCream/80 text-center px-4">"${drink.desc}"</p><div class="bg-brandCream/5 p-4 rounded-2xl border border-brandCream/10 space-y-3"><span class="font-serif text-[10px] tracking-widest text-brandCream/50 uppercase block"><i class="fa-solid fa-chart-simple mr-1"></i> 감각 세부 지표</span><div class="space-y-2.5"><div class="flex items-center gap-4"><span class="text-xs text-brandCream/70 font-serif w-12 text-right">단맛</span><div class="flex-1 h-2 bg-brandInk/50 rounded-full overflow-hidden"><div class="h-full bg-brandOrange transition-all duration-500" style="width: ${drink.flavor.sweet * 10}%"></div></div><span class="text-[10px] font-sans text-brandCream/40 w-4">${drink.flavor.sweet}</span></div><div class="flex items-center gap-4"><span class="text-xs text-brandCream/70 font-serif w-12 text-right">새콤함</span><div class="flex-1 h-2 bg-brandInk/50 rounded-full overflow-hidden"><div class="h-full bg-brandOrange transition-all duration-500" style="width: ${drink.flavor.acid * 10}%"></div></div><span class="text-[10px] font-sans text-brandCream/40 w-4">${drink.flavor.acid}</span></div><div class="flex items-center gap-4"><span class="text-xs text-brandCream/70 font-serif w-12 text-right">묵직함</span><div class="flex-1 h-2 bg-brandInk/50 rounded-full overflow-hidden"><div class="h-full bg-brandOrange transition-all duration-500" style="width: ${drink.flavor.heavy * 10}%"></div></div><span class="text-[10px] font-sans text-brandCream/40 w-4">${drink.flavor.heavy}</span></div></div></div></div><div class="grid grid-cols-2 gap-4 pt-2"><div class="p-3 bg-brandCream/5 rounded-xl border border-brandCream/5 space-y-1"><span class="text-[10px] text-brandCream/40 font-sans block">추천 공간</span><span class="text-xs text-brandCream/90 font-serif font-semibold">${drink.space === 'hapjeong' ? '합정 Beats (2층 은신처)' : '청파 Breaths (골목 아지트)'}</span></div><div class="p-3 bg-brandCream/5 rounded-xl border border-brandCream/5 space-y-1"><span class="text-[10px] text-brandCream/40 font-sans block">페어링 안주</span><span class="text-xs text-brandCream/90 font-serif font-semibold">${pairingFood.name} (${pairingFood.price})</span></div></div><div class="pt-4 flex flex-col sm:flex-row gap-3 justify-between items-center border-t border-brandCream/10"><button onclick="showSection('landing')" class="text-xs text-brandCream/50 hover:text-brandCream transition duration-300"><i class="fa-solid fa-home mr-1"></i> 메인 화면으로</button><div class="flex gap-2"><button onclick="showSection('finder')" class="bg-brandCream/10 hover:bg-brandCream/20 text-brandCream text-xs font-sans px-4 py-2.5 rounded-full transition duration-300">다시 탐색하기</button><button onclick="showSection('menu-explorer')" class="bg-brandOrange hover:bg-brandOrange/80 text-brandCream text-xs font-serif px-5 py-2.5 rounded-full transition duration-300">전체 메뉴 보기 <i class="fa-solid fa-arrow-right ml-1"></i></button></div></div></div></div>`;
+            container.innerHTML = html; showSection('result');
+        }
+        let activeMenuFilter = 'all';
+        function renderMenuCards(data) {
+            const grid = document.getElementById('menu-grid'); let html = '';
+            data.forEach(item => {
+                const isSide = item.category === 'side-dish'; const isBeats = item.space === 'hapjeong';
+                html += `<div class="glass-panel p-5 rounded-2xl border border-brandCream/10 hover:border-brandCream/30 transition duration-300 flex flex-col justify-between group relative overflow-hidden"><div class="absolute top-0 right-0 w-2 h-2 rounded-bl-lg ${isBeats ? 'bg-brandOrange' : 'bg-brandRoast'}"></div><div class="space-y-3"><div class="flex justify-between items-start gap-4"><div class="space-y-1"><span class="text-[9px] text-brandCream/40 font-sans tracking-widest uppercase block">${item.english}</span><h3 class="text-base font-serif font-semibold text-brandCream group-hover:text-brandOrange transition duration-300">${item.name}</h3></div><span class="font-serif text-sm text-brandCream/80">${item.price}</span></div><p class="text-xs text-brandCream/60 font-serif leading-relaxed line-clamp-3">${item.desc}</p></div><div class="flex justify-between items-center pt-4 border-t border-brandCream/5 mt-4 text-[10px]"><div class="flex gap-1">${isSide ? `<span class="bg-brandRoast/20 text-brandCream/60 px-2 py-0.5 rounded">안주</span>` : `<span class="bg-brandCream/5 text-brandCream/60 px-2 py-0.5 rounded">${item.abv}% Vol.</span>`}<span class="bg-brandCream/10 text-brandCream/80 px-2 py-0.5 rounded">${item.category === 'signature' ? '시그니처' : item.category === 'classic' ? '클래식' : item.category === 'non-alcoholic' ? '논알콜' : '기타'}</span></div><button onclick="showResultPage(${JSON.stringify(item).replace(/"/g, '&quot;')}, '상세 카드')" class="text-brandCream/40 hover:text-brandOrange hover:underline transition duration-300">자세히 보기 <i class="fa-solid fa-chevron-right ml-0.5"></i></button></div></div>`;
+            });
+            if (data.length === 0) { html = `<div class="col-span-1 md:col-span-2 text-center py-12 space-y-2"><i class="fa-solid fa-ban text-brandCream/20 text-3xl"></i><p class="text-sm font-serif text-brandCream/50">찾으시는 잔을 발견하지 못했습니다.</p></div>`; }
+            grid.innerHTML = html;
+        }
+        function filterMenu(category) {
+            activeMenuFilter = category;
+            document.querySelectorAll('.menu-filter-btn').forEach(btn => { btn.classList.remove('bg-brandOrange', 'text-brandCream', 'font-medium'); btn.classList.add('border', 'border-brandCream/20', 'text-brandCream/70', 'hover:bg-brandCream/10'); });
+            const activeBtn = Array.from(document.querySelectorAll('.menu-filter-btn')).find(btn => { if (category === 'all') return btn.innerText === '전체'; if (category === 'signature') return btn.innerText === '시그니처'; if (category === 'classic') return btn.innerText === '클래식'; if (category === 'non-alcoholic') return btn.innerText === '논알콜'; if (category === 'side-dish') return btn.innerText === '곁들임 안주'; });
+            if (activeBtn) { activeBtn.classList.remove('border', 'border-brandCream/20', 'text-brandCream/70', 'hover:bg-brandCream/10'); activeBtn.classList.add('bg-brandOrange', 'text-brandCream', 'font-medium'); }
+            let filtered = MENU_DB; if (category !== 'all') { filtered = MENU_DB.filter(m => m.category === category); }
+            const searchQuery = document.getElementById('menu-search-input').value.toLowerCase(); if (searchQuery) { filtered = filtered.filter(m => m.name.toLowerCase().includes(searchQuery) || m.desc.toLowerCase().includes(searchQuery)); }
+            renderMenuCards(filtered);
+        }
+        function searchMenu() {
+            const query = document.getElementById('menu-search-input').value.toLowerCase(); let filtered = MENU_DB; if (activeMenuFilter !== 'all') { filtered = MENU_DB.filter(m => m.category === activeMenuFilter); }
+            filtered = filtered.filter(m => m.name.toLowerCase().includes(query) || m.english.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query) || m.tags.some(tag => tag.toLowerCase().includes(query)));
+            renderMenuCards(filtered);
+        }
+        const NAPKIN_STORAGE_KEY = '4yourbpm_napkins_v1';
+        function loadNapkins() {
+            const list = document.getElementById('napkin-scroller'); const data = localStorage.getItem(NAPKIN_STORAGE_KEY); const napkins = data ? JSON.parse(data) : getMockNapkins(); document.getElementById('napkin-box-count').innerText = `${napkins.length} pieces`; let html = '';
+            napkins.reverse().forEach(n => { html += `<div class="bg-brandCream text-brandInk p-4 rounded-xl shadow-md border border-brandRoast/10 relative overflow-hidden flex flex-col justify-between"><div class="absolute inset-0 opacity-5 bg-[radial-gradient(#222428_1px,transparent_1px)] [background-size:8px_8px] pointer-events-none"></div><p class="font-serif text-xs md:text-sm text-brandInk/90 leading-relaxed mb-4">"${n.text}"</p><span class="text-[9px] text-brandRoast/50 font-sans text-right block">${n.date}</span></div>`; });
+            list.innerHTML = html;
+        }
+        function getMockNapkins() { const mocks = [{ text: "비 오는 합정 2층 창가, 가로등 빛 아래서 마시는 진또닉은 위로가 되네요.", date: "2026.07.12" }, { text: "시험 치고 나와 한숨 돌리는 조용한 낮 자습 개방이 너무 고마워요.", date: "2026.07.15" }, { text: "설명이 필요 없는 사람들이 모인다는 말, 직접 마셔보고야 알게 됐어요.", date: "2026.07.19" }]; localStorage.setItem(NAPKIN_STORAGE_KEY, JSON.stringify(mocks)); return mocks; }
+        function submitNapkin(e) {
+            e.preventDefault(); const input = document.getElementById('napkin-text'); const text = input.value.trim();
+            if (text) {
+                const data = localStorage.getItem(NAPKIN_STORAGE_KEY); const napkins = data ? JSON.parse(data) : []; const options = { year: 'numeric', month: '2-digit', day: '2-digit' }; const today = new Date().toLocaleDateString('ko-KR', options).replace(/\s/g, '').slice(0, -1);
+                napkins.push({ text: text, date: today }); localStorage.setItem(NAPKIN_STORAGE_KEY, JSON.stringify(napkins)); input.value = ''; document.getElementById('napkin-char-count').innerText = "0 / 150"; loadNapkins(); showToast("당신의 사색이 여운함 속으로 고요하게 들어갔습니다.");
+            }
+        }
+        document.getElementById('napkin-text').addEventListener('input', function() { document.getElementById('napkin-char-count').innerText = `${this.value.length} / 150`; });
+        let audioCtx = null; let ambientPlaying = false; let rainNode = null; let vinylCrackNode = null;
+        function toggleAmbientSound() {
+            if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+            if (!ambientPlaying) {
+                audioCtx.resume(); rainNode = createRainNode(); vinylCrackNode = createVinylNode(); rainNode.gain.gain.setValueAtTime(0.08, audioCtx.currentTime); vinylCrackNode.gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                document.getElementById('ambientStatusPing').classList.remove('hidden'); document.getElementById('ambientStatusDot').classList.remove('bg-gray-500'); document.getElementById('ambientStatusDot').classList.add('bg-brandOrange'); document.getElementById('ambientText').innerText = "ASMR 켜짐"; ambientPlaying = true;
+            } else {
+                if (rainNode) rainNode.stop(); if (vinylCrackNode) vinylCrackNode.stop();
+                document.getElementById('ambientStatusPing').classList.add('hidden'); document.getElementById('ambientStatusDot').classList.remove('bg-brandOrange'); document.getElementById('ambientStatusDot').classList.add('bg-gray-500'); document.getElementById('ambientText').innerText = "ASMR 켜기"; ambientPlaying = false;
+            }
+        }
+        function createRainNode() {
+            const bufferSize = audioCtx.sampleRate * 2; const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate); const output = noiseBuffer.getChannelData(0); let lastOut = 0.0;
+            for (let i = 0; i < bufferSize; i++) { const white = Math.random() * 2 - 1; output[i] = (lastOut + (0.02 * white)) / 1.02; lastOut = output[i]; output[i] *= 3.5; }
+            const source = audioCtx.createBufferSource(); source.buffer = noiseBuffer; source.loop = true; const lpFilter = audioCtx.createBiquadFilter(); lpFilter.type = 'lowpass'; lpFilter.frequency.setValueAtTime(800, audioCtx.currentTime); const hpFilter = audioCtx.createBiquadFilter(); hpFilter.type = 'highpass'; hpFilter.frequency.setValueAtTime(100, audioCtx.currentTime); const gain = audioCtx.createGain();
+            source.connect(lpFilter); lpFilter.connect(hpFilter); hpFilter.connect(gain); gain.connect(audioCtx.destination); source.start(); return { stop: () => { source.stop(); }, gain: gain };
+        }
+        function createVinylNode() {
+            const bufferSize = audioCtx.sampleRate * 4; const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate); const output = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = (Math.random() * 2 - 1) * 0.005;
+                if (Math.random() < 0.00015) { const spikeSign = Math.random() < 0.5 ? 1 : -1; const len = Math.floor(Math.random() * 5) + 3; for (let j = 0; j < len; j++) { if (i + j < bufferSize) output[i + j] += Math.sin(j / len * Math.PI) * 0.25 * spikeSign; } }
+            }
+            const source = audioCtx.createBufferSource(); source.buffer = noiseBuffer; source.loop = true; const lpFilter = audioCtx.createBiquadFilter(); lpFilter.type = 'bandpass'; lpFilter.frequency.setValueAtTime(2000, audioCtx.currentTime); const gain = audioCtx.createGain();
+            source.connect(lpFilter); lpFilter.connect(gain); gain.connect(audioCtx.destination); source.start(); return { stop: () => { source.stop(); }, gain: gain };
+        }
+    </script>
 </body>
 </html>
